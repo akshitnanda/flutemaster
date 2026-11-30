@@ -1,0 +1,40 @@
+{
+  "id": "banarasiya-rang-me-bhang-ya",
+  "estBpm": 90.98,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.11,
+  "beatSource": "drums",
+  "numBeats": 161,
+  "numDownbeats": 42,
+  "concertSaHz": 293.66,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "D +0c",
+  "tonicCandidates": [
+    {
+      "hz": 293.66,
+      "centsOff": 0.0,
+      "label": "D +0c",
+      "corr": 0.1338
+    },
+    {
+      "hz": 523.25,
+      "centsOff": 0.0,
+      "label": "C +0c",
+      "corr": 0.0708
+    },
+    {
+      "hz": 392.0,
+      "centsOff": 0.0,
+      "label": "G +0c",
+      "corr": 0.0672
+    },
+    {
+      "hz": 415.3,
+      "centsOff": 0.0,
+      "label": "G# +0c",
+      "corr": 0.0248
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 577
+}

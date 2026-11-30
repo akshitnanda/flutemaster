@@ -1,0 +1,40 @@
+{
+  "id": "achyutam-keshavam",
+  "estBpm": 91.99,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.39,
+  "beatSource": "drums",
+  "numBeats": 138,
+  "numDownbeats": 58,
+  "concertSaHz": 659.26,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "E +0c",
+  "tonicCandidates": [
+    {
+      "hz": 659.26,
+      "centsOff": 0.0,
+      "label": "E +0c",
+      "corr": 0.1177
+    },
+    {
+      "hz": 493.88,
+      "centsOff": 0.0,
+      "label": "B +0c",
+      "corr": 0.1034
+    },
+    {
+      "hz": 440.0,
+      "centsOff": 0.0,
+      "label": "A +0c",
+      "corr": 0.096
+    },
+    {
+      "hz": 523.25,
+      "centsOff": 0.0,
+      "label": "C +0c",
+      "corr": 0.0502
+    }
+  ],
+  "declaredScaleId": "C_MEDIUM",
+  "vocalOnsetsCount": 542
+}

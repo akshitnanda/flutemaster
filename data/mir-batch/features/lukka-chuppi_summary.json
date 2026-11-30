@@ -1,0 +1,40 @@
+{
+  "id": "lukka-chuppi",
+  "estBpm": 103.97,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.54,
+  "beatSource": "mix",
+  "numBeats": 212,
+  "numDownbeats": 54,
+  "concertSaHz": 440.0,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "A +0c",
+  "tonicCandidates": [
+    {
+      "hz": 440.0,
+      "centsOff": 0.0,
+      "label": "A +0c",
+      "corr": 0.1084
+    },
+    {
+      "hz": 329.63,
+      "centsOff": 0.0,
+      "label": "E +0c",
+      "corr": 0.0994
+    },
+    {
+      "hz": 493.88,
+      "centsOff": 0.0,
+      "label": "B +0c",
+      "corr": 0.0849
+    },
+    {
+      "hz": 417.71,
+      "centsOff": 10.0,
+      "label": "G# +10c",
+      "corr": 0.0458
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 418
+}

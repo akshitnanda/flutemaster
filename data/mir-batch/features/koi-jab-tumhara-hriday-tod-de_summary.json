@@ -1,0 +1,40 @@
+{
+  "id": "koi-jab-tumhara-hriday-tod-de",
+  "estBpm": 115.0,
+  "estTala": "dadra",
+  "tempoDriftStd": 2.91,
+  "beatSource": "mix",
+  "numBeats": 229,
+  "numDownbeats": 64,
+  "concertSaHz": 318.4,
+  "concertSaCentsOffset": 40.0,
+  "tonicLabel": "D# +40c",
+  "tonicCandidates": [
+    {
+      "hz": 318.4,
+      "centsOff": 40.0,
+      "label": "D# +40c",
+      "corr": 0.1164
+    },
+    {
+      "hz": 477.06,
+      "centsOff": 40.0,
+      "label": "A# +40c",
+      "corr": 0.096
+    },
+    {
+      "hz": 422.56,
+      "centsOff": 30.0,
+      "label": "G# +30c",
+      "corr": 0.0693
+    },
+    {
+      "hz": 361.54,
+      "centsOff": -40.0,
+      "label": "F# -40c",
+      "corr": 0.0579
+    }
+  ],
+  "declaredScaleId": "F_SHARP_MEDIUM",
+  "vocalOnsetsCount": 554
+}

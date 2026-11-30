@@ -1,0 +1,40 @@
+{
+  "id": "kariye-na-kariye-na",
+  "estBpm": 132.76,
+  "estTala": "dadra",
+  "tempoDriftStd": 3.98,
+  "beatSource": "mix",
+  "numBeats": 267,
+  "numDownbeats": 91,
+  "concertSaHz": 783.99,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "G +0c",
+  "tonicCandidates": [
+    {
+      "hz": 783.99,
+      "centsOff": 0.0,
+      "label": "G +0c",
+      "corr": 0.1053
+    },
+    {
+      "hz": 587.33,
+      "centsOff": 0.0,
+      "label": "D +0c",
+      "corr": 0.086
+    },
+    {
+      "hz": 440.0,
+      "centsOff": 0.0,
+      "label": "A +0c",
+      "corr": 0.076
+    },
+    {
+      "hz": 567.32,
+      "centsOff": 40.0,
+      "label": "C# +40c",
+      "corr": 0.0286
+    }
+  ],
+  "declaredScaleId": "C_SHARP_MEDIUM",
+  "vocalOnsetsCount": 483
+}

@@ -1,0 +1,40 @@
+{
+  "id": "babuji-dheere-chalna",
+  "estBpm": 123.57,
+  "estTala": "keherwa",
+  "tempoDriftStd": 3.13,
+  "beatSource": "mix",
+  "numBeats": 250,
+  "numDownbeats": 64,
+  "concertSaHz": 314.74,
+  "concertSaCentsOffset": 20.0,
+  "tonicLabel": "D# +20c",
+  "tonicCandidates": [
+    {
+      "hz": 314.74,
+      "centsOff": 20.0,
+      "label": "D# +20c",
+      "corr": 0.0976
+    },
+    {
+      "hz": 471.58,
+      "centsOff": 20.0,
+      "label": "A# +20c",
+      "corr": 0.0772
+    },
+    {
+      "hz": 353.29,
+      "centsOff": 20.0,
+      "label": "F +20c",
+      "corr": 0.0693
+    },
+    {
+      "hz": 396.55,
+      "centsOff": 20.0,
+      "label": "G +20c",
+      "corr": 0.0571
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 370
+}

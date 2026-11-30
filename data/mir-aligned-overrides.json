@@ -424,5 +424,591 @@
       "voicedNoteFrac": 100.0,
       "noteMedianPitchAcc": 100.0
     }
+  },
+  "chhoo-kar-mere-man-ko": {
+    "bpm": 72,
+    "tala": "keherwa",
+    "pickupBeats": 6.5,
+    "concertSaHz": 666.92,
+    "concertSaCentsOffset": 20.0,
+    "noteRange": [
+      70,
+      86
+    ],
+    "alignedSlice": [
+      {
+        "origIdx": 70,
+        "startBeat": 0.0,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 71,
+        "startBeat": 0.25,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 72,
+        "startBeat": 0.875,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 73,
+        "startBeat": 1.125,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 74,
+        "startBeat": 1.375,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 75,
+        "startBeat": 1.625,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 76,
+        "startBeat": 2.125,
+        "durationBeats": 1.0
+      },
+      {
+        "origIdx": 77,
+        "startBeat": 3.5,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 78,
+        "startBeat": 3.875,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 79,
+        "startBeat": 4.375,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 80,
+        "startBeat": 4.625,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 81,
+        "startBeat": 4.875,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 82,
+        "startBeat": 5.0,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 83,
+        "startBeat": 5.125,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 84,
+        "startBeat": 5.25,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 85,
+        "startBeat": 5.5,
+        "durationBeats": 0.125
+      }
+    ],
+    "metrics": {
+      "medianOnsetErrMs": 41.7,
+      "vibRpa50c": 93.3,
+      "rawRpa50c": 87.5,
+      "negCtrlRpa50c": 57.2,
+      "samLockErrBeats": 0.042,
+      "voicedNoteFrac": 100.0,
+      "noteMedianPitchAcc": 93.8
+    }
+  },
+  "hai-duniya-usiki": {
+    "bpm": 116,
+    "tala": "keherwa",
+    "pickupBeats": 5.375,
+    "concertSaHz": 710.67,
+    "concertSaCentsOffset": 30.0,
+    "noteRange": [
+      173,
+      190
+    ],
+    "alignedSlice": [
+      {
+        "origIdx": 173,
+        "startBeat": 0.125,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 174,
+        "startBeat": 0.25,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 175,
+        "startBeat": 0.5,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 176,
+        "startBeat": 0.625,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 177,
+        "startBeat": 1.0,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 178,
+        "startBeat": 1.25,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 179,
+        "startBeat": 1.625,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 180,
+        "startBeat": 2.25,
+        "durationBeats": 1.625
+      },
+      {
+        "origIdx": 181,
+        "startBeat": 3.875,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 182,
+        "startBeat": 4.125,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 183,
+        "startBeat": 5.0,
+        "durationBeats": 1.0
+      },
+      {
+        "origIdx": 184,
+        "startBeat": 6.0,
+        "durationBeats": 0.875
+      },
+      {
+        "origIdx": 185,
+        "startBeat": 6.875,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 186,
+        "startBeat": 7.5,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 187,
+        "startBeat": 8.0,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 188,
+        "startBeat": 8.625,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 189,
+        "startBeat": 9.125,
+        "durationBeats": 2.75
+      }
+    ],
+    "metrics": {
+      "medianOnsetErrMs": 26.7,
+      "vibRpa50c": 87.1,
+      "rawRpa50c": 80.5,
+      "negCtrlRpa50c": 56.4,
+      "samLockErrBeats": 0.042,
+      "voicedNoteFrac": 100.0,
+      "noteMedianPitchAcc": 82.3
+    }
+  },
+  "koi-jab-tumhara-hriday-tod-de": {
+    "bpm": 115,
+    "tala": "dadra",
+    "pickupBeats": 4.25,
+    "concertSaHz": 317.42,
+    "concertSaCentsOffset": 34.7,
+    "noteRange": [
+      98,
+      169
+    ],
+    "alignedSlice": [
+      {
+        "origIdx": 98,
+        "startBeat": 0.0,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 99,
+        "startBeat": 0.5,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 100,
+        "startBeat": 0.75,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 101,
+        "startBeat": 1.125,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 102,
+        "startBeat": 1.625,
+        "durationBeats": 0.875
+      },
+      {
+        "origIdx": 103,
+        "startBeat": 2.5,
+        "durationBeats": 0.75
+      },
+      {
+        "origIdx": 104,
+        "startBeat": 3.25,
+        "durationBeats": 1.125
+      },
+      {
+        "origIdx": 105,
+        "startBeat": 4.375,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 106,
+        "startBeat": 5.0,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 107,
+        "startBeat": 5.625,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 108,
+        "startBeat": 5.875,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 109,
+        "startBeat": 6.375,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 110,
+        "startBeat": 7.0,
+        "durationBeats": 1.25
+      },
+      {
+        "origIdx": 111,
+        "startBeat": 8.25,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 112,
+        "startBeat": 8.875,
+        "durationBeats": 1.25
+      },
+      {
+        "origIdx": 113,
+        "startBeat": 10.125,
+        "durationBeats": 1.25
+      },
+      {
+        "origIdx": 114,
+        "startBeat": 11.5,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 115,
+        "startBeat": 12.125,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 116,
+        "startBeat": 12.5,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 117,
+        "startBeat": 13.0,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 118,
+        "startBeat": 13.5,
+        "durationBeats": 1.625
+      },
+      {
+        "origIdx": 119,
+        "startBeat": 15.125,
+        "durationBeats": 1.375
+      },
+      {
+        "origIdx": 120,
+        "startBeat": 16.5,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 121,
+        "startBeat": 16.625,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 122,
+        "startBeat": 17.125,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 123,
+        "startBeat": 17.375,
+        "durationBeats": 0.75
+      },
+      {
+        "origIdx": 124,
+        "startBeat": 18.125,
+        "durationBeats": 1.0
+      },
+      {
+        "origIdx": 125,
+        "startBeat": 19.125,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 126,
+        "startBeat": 19.625,
+        "durationBeats": 1.5
+      },
+      {
+        "origIdx": 127,
+        "startBeat": 22.75,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 128,
+        "startBeat": 23.125,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 129,
+        "startBeat": 23.5,
+        "durationBeats": 1.625
+      },
+      {
+        "origIdx": 130,
+        "startBeat": 25.125,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 131,
+        "startBeat": 25.625,
+        "durationBeats": 1.0
+      },
+      {
+        "origIdx": 132,
+        "startBeat": 26.625,
+        "durationBeats": 0.875
+      },
+      {
+        "origIdx": 133,
+        "startBeat": 28.125,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 134,
+        "startBeat": 28.625,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 135,
+        "startBeat": 29.25,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 136,
+        "startBeat": 29.5,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 137,
+        "startBeat": 30.0,
+        "durationBeats": 0.75
+      },
+      {
+        "origIdx": 138,
+        "startBeat": 30.75,
+        "durationBeats": 0.75
+      },
+      {
+        "origIdx": 139,
+        "startBeat": 31.5,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 140,
+        "startBeat": 32.0,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 141,
+        "startBeat": 32.5,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 142,
+        "startBeat": 33.0,
+        "durationBeats": 1.125
+      },
+      {
+        "origIdx": 143,
+        "startBeat": 34.125,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 144,
+        "startBeat": 34.5,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 145,
+        "startBeat": 35.125,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 146,
+        "startBeat": 35.625,
+        "durationBeats": 2.0
+      },
+      {
+        "origIdx": 147,
+        "startBeat": 37.625,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 148,
+        "startBeat": 38.25,
+        "durationBeats": 2.0
+      },
+      {
+        "origIdx": 149,
+        "startBeat": 40.25,
+        "durationBeats": 0.75
+      },
+      {
+        "origIdx": 150,
+        "startBeat": 41.0,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 151,
+        "startBeat": 41.375,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 152,
+        "startBeat": 41.625,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 153,
+        "startBeat": 42.0,
+        "durationBeats": 1.125
+      },
+      {
+        "origIdx": 154,
+        "startBeat": 43.125,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 155,
+        "startBeat": 43.625,
+        "durationBeats": 1.875
+      },
+      {
+        "origIdx": 156,
+        "startBeat": 46.625,
+        "durationBeats": 0.875
+      },
+      {
+        "origIdx": 157,
+        "startBeat": 47.5,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 158,
+        "startBeat": 48.0,
+        "durationBeats": 1.25
+      },
+      {
+        "origIdx": 159,
+        "startBeat": 49.25,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 160,
+        "startBeat": 49.625,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 161,
+        "startBeat": 50.125,
+        "durationBeats": 2.375
+      },
+      {
+        "origIdx": 162,
+        "startBeat": 52.5,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 163,
+        "startBeat": 53.0,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 164,
+        "startBeat": 53.625,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 165,
+        "startBeat": 54.125,
+        "durationBeats": 1.0
+      },
+      {
+        "origIdx": 166,
+        "startBeat": 55.125,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 167,
+        "startBeat": 55.5,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 168,
+        "startBeat": 55.875,
+        "durationBeats": 0.625
+      }
+    ],
+    "metrics": {
+      "medianOnsetErrMs": 31.7,
+      "vibRpa50c": 87.6,
+      "rawRpa50c": 81.3,
+      "negCtrlRpa50c": 55.7,
+      "samLockErrBeats": 0.042,
+      "voicedNoteFrac": 100.0,
+      "noteMedianPitchAcc": 94.4
+    }
   }
 }

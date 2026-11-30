@@ -1,0 +1,40 @@
+{
+  "id": "hum-bewafa-hargeez-na-the",
+  "estBpm": 133.45,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.96,
+  "beatSource": "drums",
+  "numBeats": 263,
+  "numDownbeats": 103,
+  "concertSaHz": 316.57,
+  "concertSaCentsOffset": 30.0,
+  "tonicLabel": "D# +30c",
+  "tonicCandidates": [
+    {
+      "hz": 316.57,
+      "centsOff": 30.0,
+      "label": "D# +30c",
+      "corr": 0.0958
+    },
+    {
+      "hz": 567.32,
+      "centsOff": 40.0,
+      "label": "C# +40c",
+      "corr": 0.0674
+    },
+    {
+      "hz": 474.31,
+      "centsOff": 30.0,
+      "label": "A# +30c",
+      "corr": 0.064
+    },
+    {
+      "hz": 425.01,
+      "centsOff": 40.0,
+      "label": "G# +40c",
+      "corr": 0.0628
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 453
+}

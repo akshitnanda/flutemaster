@@ -1,0 +1,40 @@
+{
+  "id": "banjara-jaise-banjare-ko-ghar",
+  "estBpm": 120.84,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.57,
+  "beatSource": "mix",
+  "numBeats": 234,
+  "numDownbeats": 63,
+  "concertSaHz": 514.26,
+  "concertSaCentsOffset": -30.0,
+  "tonicLabel": "C -30c",
+  "tonicCandidates": [
+    {
+      "hz": 514.26,
+      "centsOff": -30.0,
+      "label": "C -30c",
+      "corr": 0.1177
+    },
+    {
+      "hz": 577.24,
+      "centsOff": -30.0,
+      "label": "D -30c",
+      "corr": 0.1152
+    },
+    {
+      "hz": 343.23,
+      "centsOff": -30.0,
+      "label": "F -30c",
+      "corr": 0.0947
+    },
+    {
+      "hz": 425.01,
+      "centsOff": 40.0,
+      "label": "G# +40c",
+      "corr": 0.0404
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 458
+}

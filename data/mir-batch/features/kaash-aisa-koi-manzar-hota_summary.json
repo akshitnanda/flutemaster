@@ -1,0 +1,40 @@
+{
+  "id": "kaash-aisa-koi-manzar-hota",
+  "estBpm": 138.63,
+  "estTala": "keherwa",
+  "tempoDriftStd": 3.12,
+  "beatSource": "mix",
+  "numBeats": 245,
+  "numDownbeats": 92,
+  "concertSaHz": 311.13,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "D# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 311.13,
+      "centsOff": 0.0,
+      "label": "D# +0c",
+      "corr": 0.1032
+    },
+    {
+      "hz": 263.14,
+      "centsOff": 10.0,
+      "label": "C +10c",
+      "corr": 0.096
+    },
+    {
+      "hz": 415.3,
+      "centsOff": 0.0,
+      "label": "G# +0c",
+      "corr": 0.0868
+    },
+    {
+      "hz": 329.63,
+      "centsOff": 0.0,
+      "label": "E +0c",
+      "corr": 0.044
+    }
+  ],
+  "declaredScaleId": "E_BASS",
+  "vocalOnsetsCount": 437
+}

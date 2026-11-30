@@ -1,0 +1,34 @@
+{
+  "id": "jab-koi-baat-bigad-jaaye",
+  "estBpm": 111.67,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.81,
+  "beatSource": "drums",
+  "numBeats": 224,
+  "numDownbeats": 58,
+  "concertSaHz": 325.84,
+  "concertSaCentsOffset": -20.0,
+  "tonicLabel": "E -20c",
+  "tonicCandidates": [
+    {
+      "hz": 325.84,
+      "centsOff": -20.0,
+      "label": "E -20c",
+      "corr": 0.081
+    },
+    {
+      "hz": 365.74,
+      "centsOff": -20.0,
+      "label": "F# -20c",
+      "corr": 0.0621
+    },
+    {
+      "hz": 410.53,
+      "centsOff": -20.0,
+      "label": "G# -20c",
+      "corr": 0.0616
+    }
+  ],
+  "declaredScaleId": "F_SHARP_MEDIUM",
+  "vocalOnsetsCount": 527
+}

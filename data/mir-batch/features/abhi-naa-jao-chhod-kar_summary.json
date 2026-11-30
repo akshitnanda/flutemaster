@@ -1,0 +1,40 @@
+{
+  "id": "abhi-naa-jao-chhod-kar",
+  "estBpm": 190.9,
+  "estTala": "dadra",
+  "tempoDriftStd": 7.44,
+  "beatSource": "mix",
+  "numBeats": 294,
+  "numDownbeats": 61,
+  "concertSaHz": 311.13,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "D# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 311.13,
+      "centsOff": 0.0,
+      "label": "D# +0c",
+      "corr": 0.0837
+    },
+    {
+      "hz": 277.18,
+      "centsOff": 0.0,
+      "label": "C# +0c",
+      "corr": 0.0771
+    },
+    {
+      "hz": 415.3,
+      "centsOff": 0.0,
+      "label": "G# +0c",
+      "corr": 0.076
+    },
+    {
+      "hz": 367.86,
+      "centsOff": -10.0,
+      "label": "F# -10c",
+      "corr": 0.0575
+    }
+  ],
+  "declaredScaleId": "F_SHARP_MEDIUM",
+  "vocalOnsetsCount": 497
+}

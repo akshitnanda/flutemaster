@@ -1,0 +1,40 @@
+{
+  "id": "bajlo-tomar-alor-benu-mahalaya",
+  "estBpm": 119.93,
+  "estTala": "dadra",
+  "tempoDriftStd": 2.54,
+  "beatSource": "mix",
+  "numBeats": 247,
+  "numDownbeats": 77,
+  "concertSaHz": 466.16,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "A# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 466.16,
+      "centsOff": 0.0,
+      "label": "A# +0c",
+      "corr": 0.1182
+    },
+    {
+      "hz": 702.5,
+      "centsOff": 10.0,
+      "label": "F +10c",
+      "corr": 0.075
+    },
+    {
+      "hz": 526.28,
+      "centsOff": 10.0,
+      "label": "C +10c",
+      "corr": 0.0654
+    },
+    {
+      "hz": 554.37,
+      "centsOff": 0.0,
+      "label": "C# +0c",
+      "corr": 0.0454
+    }
+  ],
+  "declaredScaleId": "C_SHARP_MEDIUM",
+  "vocalOnsetsCount": 559
+}

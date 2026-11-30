@@ -1,0 +1,40 @@
+{
+  "id": "dil-ko-dekho-chehra-na-dekho",
+  "estBpm": 127.35,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.7,
+  "beatSource": "mix",
+  "numBeats": 257,
+  "numDownbeats": 67,
+  "concertSaHz": 261.63,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "C +0c",
+  "tonicCandidates": [
+    {
+      "hz": 261.63,
+      "centsOff": 0.0,
+      "label": "C +0c",
+      "corr": 0.0974
+    },
+    {
+      "hz": 466.16,
+      "centsOff": 0.0,
+      "label": "A# +0c",
+      "corr": 0.0949
+    },
+    {
+      "hz": 293.66,
+      "centsOff": 0.0,
+      "label": "D +0c",
+      "corr": 0.0847
+    },
+    {
+      "hz": 374.29,
+      "centsOff": 20.0,
+      "label": "F# +20c",
+      "corr": 0.0224
+    }
+  ],
+  "declaredScaleId": "F_SHARP_MEDIUM",
+  "vocalOnsetsCount": 311
+}

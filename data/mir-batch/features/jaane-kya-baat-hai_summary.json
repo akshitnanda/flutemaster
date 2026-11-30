@@ -1,0 +1,40 @@
+{
+  "id": "jaane-kya-baat-hai",
+  "estBpm": 117.75,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.93,
+  "beatSource": "mix",
+  "numBeats": 243,
+  "numDownbeats": 62,
+  "concertSaHz": 288.62,
+  "concertSaCentsOffset": -30.0,
+  "tonicLabel": "D -30c",
+  "tonicCandidates": [
+    {
+      "hz": 288.62,
+      "centsOff": -30.0,
+      "label": "D -30c",
+      "corr": 0.0915
+    },
+    {
+      "hz": 434.95,
+      "centsOff": -20.0,
+      "label": "A -20c",
+      "corr": 0.0773
+    },
+    {
+      "hz": 488.21,
+      "centsOff": -20.0,
+      "label": "B -20c",
+      "corr": 0.0722
+    },
+    {
+      "hz": 365.74,
+      "centsOff": -20.0,
+      "label": "F# -20c",
+      "corr": 0.0543
+    }
+  ],
+  "declaredScaleId": "F_SHARP_MEDIUM",
+  "vocalOnsetsCount": 361
+}

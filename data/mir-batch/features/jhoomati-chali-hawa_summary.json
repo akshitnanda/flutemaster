@@ -1,0 +1,40 @@
+{
+  "id": "jhoomati-chali-hawa",
+  "estBpm": 159.68,
+  "estTala": "dadra",
+  "tempoDriftStd": 4.93,
+  "beatSource": "mix",
+  "numBeats": 258,
+  "numDownbeats": 76,
+  "concertSaHz": 474.31,
+  "concertSaCentsOffset": 30.0,
+  "tonicLabel": "A# +30c",
+  "tonicCandidates": [
+    {
+      "hz": 474.31,
+      "centsOff": 30.0,
+      "label": "A# +30c",
+      "corr": 0.1233
+    },
+    {
+      "hz": 447.69,
+      "centsOff": 30.0,
+      "label": "A +30c",
+      "corr": 0.0743
+    },
+    {
+      "hz": 499.62,
+      "centsOff": 20.0,
+      "label": "B +20c",
+      "corr": 0.0535
+    },
+    {
+      "hz": 532.4,
+      "centsOff": 30.0,
+      "label": "C +30c",
+      "corr": 0.0453
+    }
+  ],
+  "declaredScaleId": "C_MEDIUM",
+  "vocalOnsetsCount": 262
+}

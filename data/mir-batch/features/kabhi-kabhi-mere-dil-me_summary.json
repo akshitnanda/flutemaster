@@ -1,0 +1,40 @@
+{
+  "id": "kabhi-kabhi-mere-dil-me",
+  "estBpm": 108.03,
+  "estTala": "dadra",
+  "tempoDriftStd": 3.8,
+  "beatSource": "mix",
+  "numBeats": 171,
+  "numDownbeats": 50,
+  "concertSaHz": 333.46,
+  "concertSaCentsOffset": 20.0,
+  "tonicLabel": "E +20c",
+  "tonicCandidates": [
+    {
+      "hz": 333.46,
+      "centsOff": 20.0,
+      "label": "E +20c",
+      "corr": 0.1179
+    },
+    {
+      "hz": 499.62,
+      "centsOff": 20.0,
+      "label": "B +20c",
+      "corr": 0.083
+    },
+    {
+      "hz": 297.08,
+      "centsOff": 20.0,
+      "label": "D +20c",
+      "corr": 0.0774
+    },
+    {
+      "hz": 417.71,
+      "centsOff": 10.0,
+      "label": "G# +10c",
+      "corr": 0.0419
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 316
+}

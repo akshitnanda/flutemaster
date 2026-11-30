@@ -1,0 +1,40 @@
+{
+  "id": "gerua-dhoop-se-nikal-ke",
+  "estBpm": 88.02,
+  "estTala": "keherwa",
+  "tempoDriftStd": 0.95,
+  "beatSource": "mix",
+  "numBeats": 177,
+  "numDownbeats": 53,
+  "concertSaHz": 293.66,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "D +0c",
+  "tonicCandidates": [
+    {
+      "hz": 293.66,
+      "centsOff": 0.0,
+      "label": "D +0c",
+      "corr": 0.1475
+    },
+    {
+      "hz": 440.0,
+      "centsOff": 0.0,
+      "label": "A +0c",
+      "corr": 0.0971
+    },
+    {
+      "hz": 392.0,
+      "centsOff": 0.0,
+      "label": "G +0c",
+      "corr": 0.0805
+    },
+    {
+      "hz": 329.63,
+      "centsOff": 0.0,
+      "label": "E +0c",
+      "corr": 0.0752
+    }
+  ],
+  "declaredScaleId": "E_BASS",
+  "vocalOnsetsCount": 277
+}

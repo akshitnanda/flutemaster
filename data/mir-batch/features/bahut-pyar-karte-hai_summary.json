@@ -1,0 +1,40 @@
+{
+  "id": "bahut-pyar-karte-hai",
+  "estBpm": 125.86,
+  "estTala": "dadra",
+  "tempoDriftStd": 3.9,
+  "beatSource": "mix",
+  "numBeats": 244,
+  "numDownbeats": 65,
+  "concertSaHz": 442.55,
+  "concertSaCentsOffset": 10.0,
+  "tonicLabel": "A +10c",
+  "tonicCandidates": [
+    {
+      "hz": 442.55,
+      "centsOff": 10.0,
+      "label": "A +10c",
+      "corr": 0.0711
+    },
+    {
+      "hz": 663.07,
+      "centsOff": 10.0,
+      "label": "E +10c",
+      "corr": 0.0635
+    },
+    {
+      "hz": 493.88,
+      "centsOff": 0.0,
+      "label": "B +0c",
+      "corr": 0.0619
+    },
+    {
+      "hz": 523.25,
+      "centsOff": 0.0,
+      "label": "C +0c",
+      "corr": 0.0598
+    }
+  ],
+  "declaredScaleId": "C_MEDIUM",
+  "vocalOnsetsCount": 625
+}

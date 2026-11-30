@@ -1,0 +1,40 @@
+{
+  "id": "aur-kya-aur-kya-tum-aaye-to",
+  "estBpm": 119.01,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.03,
+  "beatSource": "drums",
+  "numBeats": 238,
+  "numDownbeats": 60,
+  "concertSaHz": 311.13,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "D# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 311.13,
+      "centsOff": 0.0,
+      "label": "D# +0c",
+      "corr": 0.1124
+    },
+    {
+      "hz": 349.23,
+      "centsOff": 0.0,
+      "label": "F +0c",
+      "corr": 0.0973
+    },
+    {
+      "hz": 466.16,
+      "centsOff": 0.0,
+      "label": "A# +0c",
+      "corr": 0.0971
+    },
+    {
+      "hz": 329.63,
+      "centsOff": 0.0,
+      "label": "E +0c",
+      "corr": 0.0326
+    }
+  ],
+  "declaredScaleId": "E_BASS",
+  "vocalOnsetsCount": 335
+}

@@ -1,0 +1,40 @@
+{
+  "id": "aha-rimjhim-ke-ye-pyare-pyare",
+  "estBpm": 118.35,
+  "estTala": "dadra",
+  "tempoDriftStd": 2.54,
+  "beatSource": "drums",
+  "numBeats": 219,
+  "numDownbeats": 80,
+  "concertSaHz": 594.15,
+  "concertSaCentsOffset": 20.0,
+  "tonicLabel": "D +20c",
+  "tonicCandidates": [
+    {
+      "hz": 594.15,
+      "centsOff": 20.0,
+      "label": "D +20c",
+      "corr": 0.0936
+    },
+    {
+      "hz": 396.55,
+      "centsOff": 20.0,
+      "label": "G +20c",
+      "corr": 0.0837
+    },
+    {
+      "hz": 445.11,
+      "centsOff": 20.0,
+      "label": "A +20c",
+      "corr": 0.0833
+    },
+    {
+      "hz": 541.7,
+      "centsOff": -40.0,
+      "label": "C# -40c",
+      "corr": 0.0374
+    }
+  ],
+  "declaredScaleId": "C_SHARP_MEDIUM",
+  "vocalOnsetsCount": 382
+}

@@ -1,0 +1,40 @@
+{
+  "id": "kora-kagaz-tha-yeh-mann-mera",
+  "estBpm": 99.79,
+  "estTala": "dadra",
+  "tempoDriftStd": 2.19,
+  "beatSource": "mix",
+  "numBeats": 156,
+  "numDownbeats": 59,
+  "concertSaHz": 466.16,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "A# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 466.16,
+      "centsOff": 0.0,
+      "label": "A# +0c",
+      "corr": 0.1096
+    },
+    {
+      "hz": 526.28,
+      "centsOff": 10.0,
+      "label": "C +10c",
+      "corr": 0.0927
+    },
+    {
+      "hz": 698.46,
+      "centsOff": 0.0,
+      "label": "F +0c",
+      "corr": 0.0583
+    },
+    {
+      "hz": 557.58,
+      "centsOff": 10.0,
+      "label": "C# +10c",
+      "corr": 0.0404
+    }
+  ],
+  "declaredScaleId": "C_SHARP_MEDIUM",
+  "vocalOnsetsCount": 297
+}

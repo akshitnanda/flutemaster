@@ -1,0 +1,40 @@
+{
+  "id": "kisi-patthar-ki-murat-se",
+  "estBpm": 118.3,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.94,
+  "beatSource": "mix",
+  "numBeats": 230,
+  "numDownbeats": 57,
+  "concertSaHz": 365.74,
+  "concertSaCentsOffset": -20.0,
+  "tonicLabel": "F# -20c",
+  "tonicCandidates": [
+    {
+      "hz": 365.74,
+      "centsOff": -20.0,
+      "label": "F# -20c",
+      "corr": 0.1021
+    },
+    {
+      "hz": 548.0,
+      "centsOff": -20.0,
+      "label": "C# -20c",
+      "corr": 0.0801
+    },
+    {
+      "hz": 488.21,
+      "centsOff": -20.0,
+      "label": "B -20c",
+      "corr": 0.0748
+    },
+    {
+      "hz": 387.49,
+      "centsOff": -20.0,
+      "label": "G -20c",
+      "corr": 0.0339
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 467
+}

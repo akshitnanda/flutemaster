@@ -1,0 +1,40 @@
+{
+  "id": "man-re-tu-kahe-na-dhir-dhare",
+  "estBpm": 64.71,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.28,
+  "beatSource": "mix",
+  "numBeats": 135,
+  "numDownbeats": 57,
+  "concertSaHz": 347.22,
+  "concertSaCentsOffset": -10.0,
+  "tonicLabel": "F -10c",
+  "tonicCandidates": [
+    {
+      "hz": 347.22,
+      "centsOff": -10.0,
+      "label": "F -10c",
+      "corr": 0.0976
+    },
+    {
+      "hz": 520.24,
+      "centsOff": -10.0,
+      "label": "C -10c",
+      "corr": 0.0723
+    },
+    {
+      "hz": 463.48,
+      "centsOff": -10.0,
+      "label": "A# -10c",
+      "corr": 0.0658
+    },
+    {
+      "hz": 412.91,
+      "centsOff": -10.0,
+      "label": "G# -10c",
+      "corr": 0.045
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 358
+}

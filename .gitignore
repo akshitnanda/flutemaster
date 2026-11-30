@@ -28,6 +28,12 @@ data/mir-validation/stems/
 data/mir-validation/renders/
 data/mir-validation/features/*.npz
 
+# MIR Scaling Batch binary artifacts
+data/mir-batch/audio/
+data/mir-batch/stems/
+data/mir-batch/renders/
+data/mir-batch/features/*.npz
+
 # Logs & OS artifacts
 *.log
 npm-debug.log*

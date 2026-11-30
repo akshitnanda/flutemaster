@@ -1,0 +1,40 @@
+{
+  "id": "maine-tere-liye-hi-saat-rang-ke",
+  "estBpm": 124.43,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.84,
+  "beatSource": "mix",
+  "numBeats": 249,
+  "numDownbeats": 67,
+  "concertSaHz": 311.13,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "D# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 311.13,
+      "centsOff": 0.0,
+      "label": "D# +0c",
+      "corr": 0.0903
+    },
+    {
+      "hz": 349.23,
+      "centsOff": 0.0,
+      "label": "F +0c",
+      "corr": 0.0793
+    },
+    {
+      "hz": 466.16,
+      "centsOff": 0.0,
+      "label": "A# +0c",
+      "corr": 0.0791
+    },
+    {
+      "hz": 394.27,
+      "centsOff": 10.0,
+      "label": "G +10c",
+      "corr": 0.0499
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 420
+}

@@ -1,0 +1,40 @@
+{
+  "id": "gulabi-ankhen-jo-teri-dekhi",
+  "estBpm": 107.97,
+  "estTala": "dadra",
+  "tempoDriftStd": 2.34,
+  "beatSource": "mix",
+  "numBeats": 238,
+  "numDownbeats": 54,
+  "concertSaHz": 485.4,
+  "concertSaCentsOffset": -30.0,
+  "tonicLabel": "B -30c",
+  "tonicCandidates": [
+    {
+      "hz": 485.4,
+      "centsOff": -30.0,
+      "label": "B -30c",
+      "corr": 0.0688
+    },
+    {
+      "hz": 322.1,
+      "centsOff": -40.0,
+      "label": "E -40c",
+      "corr": 0.0642
+    },
+    {
+      "hz": 432.44,
+      "centsOff": -30.0,
+      "label": "A -30c",
+      "corr": 0.0623
+    },
+    {
+      "hz": 401.16,
+      "centsOff": 40.0,
+      "label": "G +40c",
+      "corr": 0.049
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 473
+}

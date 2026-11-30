@@ -1,0 +1,40 @@
+{
+  "id": "janam-janam-janam",
+  "estBpm": 88.09,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.95,
+  "beatSource": "mix",
+  "numBeats": 221,
+  "numDownbeats": 62,
+  "concertSaHz": 293.66,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "D +0c",
+  "tonicCandidates": [
+    {
+      "hz": 293.66,
+      "centsOff": 0.0,
+      "label": "D +0c",
+      "corr": 0.1172
+    },
+    {
+      "hz": 392.0,
+      "centsOff": 0.0,
+      "label": "G +0c",
+      "corr": 0.1065
+    },
+    {
+      "hz": 440.0,
+      "centsOff": 0.0,
+      "label": "A +0c",
+      "corr": 0.1028
+    },
+    {
+      "hz": 329.63,
+      "centsOff": 0.0,
+      "label": "E +0c",
+      "corr": 0.0885
+    }
+  ],
+  "declaredScaleId": "E_BASS",
+  "vocalOnsetsCount": 323
+}

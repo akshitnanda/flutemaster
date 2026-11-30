@@ -1,0 +1,40 @@
+{
+  "id": "aate-jate-hanste-gaate",
+  "estBpm": 119.57,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.86,
+  "beatSource": "drums",
+  "numBeats": 225,
+  "numDownbeats": 62,
+  "concertSaHz": 604.54,
+  "concertSaCentsOffset": 50.0,
+  "tonicLabel": "D +50c",
+  "tonicCandidates": [
+    {
+      "hz": 604.54,
+      "centsOff": 50.0,
+      "label": "D +50c",
+      "corr": 0.0957
+    },
+    {
+      "hz": 339.29,
+      "centsOff": 50.0,
+      "label": "E +50c",
+      "corr": 0.0647
+    },
+    {
+      "hz": 538.58,
+      "centsOff": 50.0,
+      "label": "C +50c",
+      "corr": 0.0628
+    },
+    {
+      "hz": 455.52,
+      "centsOff": -40.0,
+      "label": "A# -40c",
+      "corr": 0.0464
+    }
+  ],
+  "declaredScaleId": "A_SHARP_MEDIUM",
+  "vocalOnsetsCount": 400
+}

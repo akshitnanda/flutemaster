@@ -1,0 +1,40 @@
+{
+  "id": "hawayein-le-jaye-jane-kaha",
+  "estBpm": 126.09,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.51,
+  "beatSource": "mix",
+  "numBeats": 232,
+  "numDownbeats": 63,
+  "concertSaHz": 440.0,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "A +0c",
+  "tonicCandidates": [
+    {
+      "hz": 440.0,
+      "centsOff": 0.0,
+      "label": "A +0c",
+      "corr": 0.1313
+    },
+    {
+      "hz": 329.63,
+      "centsOff": 0.0,
+      "label": "E +0c",
+      "corr": 0.1105
+    },
+    {
+      "hz": 587.33,
+      "centsOff": 0.0,
+      "label": "D +0c",
+      "corr": 0.1033
+    },
+    {
+      "hz": 466.16,
+      "centsOff": 0.0,
+      "label": "A# +0c",
+      "corr": 0.0426
+    }
+  ],
+  "declaredScaleId": "A_SHARP_MEDIUM",
+  "vocalOnsetsCount": 296
+}

@@ -1,0 +1,40 @@
+{
+  "id": "chhoo-kar-mere-man-ko",
+  "estBpm": 144.72,
+  "estTala": "keherwa",
+  "tempoDriftStd": 4.29,
+  "beatSource": "mix",
+  "numBeats": 245,
+  "numDownbeats": 72,
+  "concertSaHz": 666.92,
+  "concertSaCentsOffset": 20.0,
+  "tonicLabel": "E +20c",
+  "tonicCandidates": [
+    {
+      "hz": 666.92,
+      "centsOff": 20.0,
+      "label": "E +20c",
+      "corr": 0.0994
+    },
+    {
+      "hz": 445.11,
+      "centsOff": 20.0,
+      "label": "A +20c",
+      "corr": 0.0788
+    },
+    {
+      "hz": 499.62,
+      "centsOff": 20.0,
+      "label": "B +20c",
+      "corr": 0.0765
+    },
+    {
+      "hz": 529.33,
+      "centsOff": 20.0,
+      "label": "C +20c",
+      "corr": 0.0467
+    }
+  ],
+  "declaredScaleId": "C_MEDIUM",
+  "vocalOnsetsCount": 451
+}

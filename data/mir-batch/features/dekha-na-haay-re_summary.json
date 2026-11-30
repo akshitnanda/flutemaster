@@ -1,0 +1,40 @@
+{
+  "id": "dekha-na-haay-re",
+  "estBpm": 131.31,
+  "estTala": "keherwa",
+  "tempoDriftStd": 3.41,
+  "beatSource": "mix",
+  "numBeats": 222,
+  "numDownbeats": 91,
+  "concertSaHz": 458.16,
+  "concertSaCentsOffset": -30.0,
+  "tonicLabel": "A# -30c",
+  "tonicCandidates": [
+    {
+      "hz": 458.16,
+      "centsOff": -30.0,
+      "label": "A# -30c",
+      "corr": 0.1036
+    },
+    {
+      "hz": 511.3,
+      "centsOff": -40.0,
+      "label": "C -40c",
+      "corr": 0.0813
+    },
+    {
+      "hz": 408.17,
+      "centsOff": -30.0,
+      "label": "G# -30c",
+      "corr": 0.0714
+    },
+    {
+      "hz": 383.04,
+      "centsOff": -40.0,
+      "label": "G -40c",
+      "corr": 0.06
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 452
+}
