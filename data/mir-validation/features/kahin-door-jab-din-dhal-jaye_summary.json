@@ -1,0 +1,40 @@
+{
+  "id": "kahin-door-jab-din-dhal-jaye",
+  "estBpm": 91.3,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.22,
+  "beatSource": "mix",
+  "numBeats": 214,
+  "numDownbeats": 74,
+  "concertSaHz": 508.36,
+  "concertSaCentsOffset": -50.0,
+  "tonicLabel": "C -50c",
+  "tonicCandidates": [
+    {
+      "hz": 508.36,
+      "centsOff": -50.0,
+      "label": "C -50c",
+      "corr": 0.0816
+    },
+    {
+      "hz": 570.61,
+      "centsOff": -50.0,
+      "label": "D -50c",
+      "corr": 0.0778
+    },
+    {
+      "hz": 339.29,
+      "centsOff": 50.0,
+      "label": "E +50c",
+      "corr": 0.0767
+    },
+    {
+      "hz": 425.01,
+      "centsOff": 40.0,
+      "label": "G# +40c",
+      "corr": 0.0575
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 528
+}

@@ -1,0 +1,40 @@
+{
+  "id": "koi-ye-kaise-bataaye",
+  "estBpm": 125.15,
+  "estTala": "dadra",
+  "tempoDriftStd": 3.32,
+  "beatSource": "mix",
+  "numBeats": 317,
+  "numDownbeats": 105,
+  "concertSaHz": 694.43,
+  "concertSaCentsOffset": -10.0,
+  "tonicLabel": "F -10c",
+  "tonicCandidates": [
+    {
+      "hz": 694.43,
+      "centsOff": -10.0,
+      "label": "F -10c",
+      "corr": 0.1126
+    },
+    {
+      "hz": 389.74,
+      "centsOff": -10.0,
+      "label": "G -10c",
+      "corr": 0.0982
+    },
+    {
+      "hz": 618.67,
+      "centsOff": -10.0,
+      "label": "D# -10c",
+      "corr": 0.0723
+    },
+    {
+      "hz": 520.24,
+      "centsOff": -10.0,
+      "label": "C -10c",
+      "corr": 0.0647
+    }
+  ],
+  "declaredScaleId": "C_MEDIUM",
+  "vocalOnsetsCount": 482
+}

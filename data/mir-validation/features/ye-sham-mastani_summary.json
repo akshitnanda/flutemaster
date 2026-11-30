@@ -1,0 +1,40 @@
+{
+  "id": "ye-sham-mastani",
+  "estBpm": 114.44,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.56,
+  "beatSource": "mix",
+  "numBeats": 281,
+  "numDownbeats": 72,
+  "concertSaHz": 363.64,
+  "concertSaCentsOffset": -30.0,
+  "tonicLabel": "F# -30c",
+  "tonicCandidates": [
+    {
+      "hz": 363.64,
+      "centsOff": -30.0,
+      "label": "F# -30c",
+      "corr": 0.0932
+    },
+    {
+      "hz": 544.84,
+      "centsOff": -30.0,
+      "label": "C# -30c",
+      "corr": 0.0745
+    },
+    {
+      "hz": 485.4,
+      "centsOff": -30.0,
+      "label": "B -30c",
+      "corr": 0.069
+    },
+    {
+      "hz": 405.82,
+      "centsOff": -40.0,
+      "label": "G# -40c",
+      "corr": 0.0566
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 569
+}

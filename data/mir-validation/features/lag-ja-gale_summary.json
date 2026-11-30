@@ -1,0 +1,40 @@
+{
+  "id": "lag-ja-gale",
+  "estBpm": 129.84,
+  "estTala": "dadra",
+  "tempoDriftStd": 3.54,
+  "beatSource": "mix",
+  "numBeats": 281,
+  "numDownbeats": 99,
+  "concertSaHz": 408.17,
+  "concertSaCentsOffset": -30.0,
+  "tonicLabel": "G# -30c",
+  "tonicCandidates": [
+    {
+      "hz": 408.17,
+      "centsOff": -30.0,
+      "label": "G# -30c",
+      "corr": 0.0897
+    },
+    {
+      "hz": 305.78,
+      "centsOff": -30.0,
+      "label": "D# -30c",
+      "corr": 0.077
+    },
+    {
+      "hz": 458.16,
+      "centsOff": -30.0,
+      "label": "A# -30c",
+      "corr": 0.0679
+    },
+    {
+      "hz": 337.33,
+      "centsOff": 40.0,
+      "label": "E +40c",
+      "corr": 0.0575
+    }
+  ],
+  "declaredScaleId": "E_BASS",
+  "vocalOnsetsCount": 608
+}

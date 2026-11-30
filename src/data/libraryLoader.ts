@@ -26,6 +26,7 @@ interface CompactSong {
   r: string;
   tl: TalaType;
   bpm: number;
+  pb?: number;
   url: string;
   yt?: string;
   tb: number;
@@ -51,7 +52,7 @@ export async function loadExpandedLibrary(): Promise<Song[]> {
 
     cachedImported = raw.map((item) => {
       const scale = BANSURI_SCALES[item.sc] ?? BANSURI_SCALES.G_BASS;
-      const beatsPerBar = item.tl === 'dadra' ? 6 : 8;
+      const beatsPerBar = item.tl === 'dadra' ? 6 : item.tl === 'rupak' ? 7 : 8;
 
       const notes: SongNote[] = item.n.map((tuple, idx) => {
         const [swara, octCode, startBeat, durationBeats, lyric, breathFlag, ornType, graceSwara, graceOct] =
@@ -87,9 +88,15 @@ export async function loadExpandedLibrary(): Promise<Song[]> {
         scale,
         raga: item.r,
         tala: item.tl,
-        talaLabel: item.tl === 'dadra' ? 'Dadra (6 beats)' : 'Keherwa (8 beats)',
+        talaLabel:
+          item.tl === 'dadra'
+            ? 'Dadra (6 beats)'
+            : item.tl === 'rupak'
+              ? 'Rupak (7 beats)'
+              : 'Keherwa (8 beats)',
         beatsPerBar,
         bpm: item.bpm,
+        ...(item.pb !== undefined ? { pickupBeats: item.pb } : {}),
         description: `${item.r !== 'Hindustani Sargam' ? `Raag ${item.r} · ` : ''}${item.m} (${item.y}) · ${item.sg}`,
         featured: false,
         sourceUrl: item.url,

@@ -1,0 +1,40 @@
+{
+  "id": "o-re-majhi-mere-sajan-hai-us-par",
+  "estBpm": 137.84,
+  "estTala": "keherwa",
+  "tempoDriftStd": 3.64,
+  "beatSource": "mix",
+  "numBeats": 337,
+  "numDownbeats": 115,
+  "concertSaHz": 694.43,
+  "concertSaCentsOffset": -10.0,
+  "tonicLabel": "F -10c",
+  "tonicCandidates": [
+    {
+      "hz": 694.43,
+      "centsOff": -10.0,
+      "label": "F -10c",
+      "corr": 0.1029
+    },
+    {
+      "hz": 520.24,
+      "centsOff": -10.0,
+      "label": "C -10c",
+      "corr": 0.0763
+    },
+    {
+      "hz": 583.95,
+      "centsOff": -10.0,
+      "label": "D -10c",
+      "corr": 0.07
+    },
+    {
+      "hz": 567.32,
+      "centsOff": 40.0,
+      "label": "C# +40c",
+      "corr": 0.0377
+    }
+  ],
+  "declaredScaleId": "C_SHARP_MEDIUM",
+  "vocalOnsetsCount": 642
+}

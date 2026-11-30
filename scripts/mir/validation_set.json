@@ -1,0 +1,111 @@
+{
+  "validation": [
+    {
+      "id": "ajeeb-dastaan-hai-ye",
+      "era": "1960s",
+      "expectedTala": "dadra",
+      "notes": "Retro waltz / Dadra; Lata Mangeshkar (Dil Apna Aur Preet Parai, 1960)"
+    },
+    {
+      "id": "o-re-majhi-mere-sajan-hai-us-par",
+      "era": "1960s",
+      "expectedTala": "keherwa",
+      "notes": "S. D. Burman slow 6/8-or-Keherwa ballad (Bandini, 1963)"
+    },
+    {
+      "id": "ye-sham-mastani",
+      "era": "1970s",
+      "expectedTala": "keherwa",
+      "notes": "R. D. Burman / Kishore Kumar syncopated pickup (Kati Patang, 1970)"
+    },
+    {
+      "id": "kahin-door-jab-din-dhal-jaye",
+      "era": "1970s",
+      "expectedTala": "dadra",
+      "notes": "Salil Chowdhury / Mukesh Dadra classic (Anand, 1971)"
+    },
+    {
+      "id": "chura-liya-hai-tumne-jo",
+      "era": "1970s",
+      "expectedTala": "keherwa",
+      "notes": "R. D. Burman / Asha Bhosle Keherwa classic (Yaadon Ki Baaraat, 1973)"
+    },
+    {
+      "id": "hothon-se-chhoo-lo-tum",
+      "era": "1980s",
+      "expectedTala": "dadra",
+      "notes": "Jagjit Singh Ghazal in Dadra (Prem Geet, 1981)"
+    },
+    {
+      "id": "koi-ye-kaise-bataaye",
+      "era": "1980s",
+      "expectedTala": "keherwa",
+      "notes": "Jagjit Singh slow ghazal (Arth, 1982)"
+    },
+    {
+      "id": "ranjish-hi-sahi",
+      "era": "1950s",
+      "expectedTala": "dadra",
+      "notes": "Mehdi Hassan ghazal (Dadra / Rupak test)"
+    },
+    {
+      "id": "ek-ladki-ko-dekha-to",
+      "era": "1990s",
+      "expectedTala": "keherwa",
+      "notes": "R. D. Burman / Kumar Sanu 90s classic (1942: A Love Story, 1994)"
+    },
+    {
+      "id": "tu-mile-dil-khile",
+      "era": "1990s",
+      "expectedTala": "keherwa",
+      "notes": "M. M. Kreem / Kumar Sanu (Criminal, 1995)"
+    },
+    {
+      "id": "kal-ho-na-ho-har-ghadi-badal-rahi-hai",
+      "era": "2000s",
+      "expectedTala": "keherwa",
+      "notes": "Shankar-Ehsaan-Loy / Sonu Nigam (Kal Ho Naa Ho, 2003)"
+    },
+    {
+      "id": "dil-diyan-gallan",
+      "era": "2010s",
+      "expectedTala": "keherwa",
+      "notes": "Vishal-Shekhar / Atif Aslam ballad (Tiger Zinda Hai, 2017)"
+    }
+  ],
+  "benchmark": [
+    {
+      "id": "tujhe-dekha-to",
+      "title": "Tujhe Dekha To Ye Jana Sanam",
+      "movie": "Dilwale Dulhania Le Jayenge",
+      "year": 1995,
+      "singers": "Kumar Sanu, Lata Mangeshkar",
+      "composer": "Jatin-Lalit",
+      "groundTruthBpm": 97,
+      "groundTruthTala": "keherwa",
+      "scaleId": "E_BASS"
+    },
+    {
+      "id": "lag-ja-gale",
+      "title": "Lag Ja Gale",
+      "movie": "Woh Kaun Thi",
+      "year": 1964,
+      "singers": "Lata Mangeshkar",
+      "composer": "Madan Mohan",
+      "groundTruthBpm": 128,
+      "groundTruthTala": "dadra",
+      "scaleId": "E_BASS"
+    },
+    {
+      "id": "kesariya",
+      "title": "Kesariya",
+      "movie": "Brahmastra",
+      "year": 2022,
+      "singers": "Arijit Singh",
+      "composer": "Pritam",
+      "groundTruthBpm": 94,
+      "groundTruthTala": "keherwa",
+      "scaleId": "C_MEDIUM"
+    }
+  ]
+}

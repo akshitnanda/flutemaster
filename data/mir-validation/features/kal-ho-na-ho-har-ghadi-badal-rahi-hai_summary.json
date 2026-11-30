@@ -1,0 +1,40 @@
+{
+  "id": "kal-ho-na-ho-har-ghadi-badal-rahi-hai",
+  "estBpm": 164.01,
+  "estTala": "dadra",
+  "tempoDriftStd": 5.21,
+  "beatSource": "drums",
+  "numBeats": 296,
+  "numDownbeats": 115,
+  "concertSaHz": 261.63,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "C +0c",
+  "tonicCandidates": [
+    {
+      "hz": 261.63,
+      "centsOff": 0.0,
+      "label": "C +0c",
+      "corr": 0.1159
+    },
+    {
+      "hz": 349.23,
+      "centsOff": 0.0,
+      "label": "F +0c",
+      "corr": 0.0798
+    },
+    {
+      "hz": 293.66,
+      "centsOff": 0.0,
+      "label": "D +0c",
+      "corr": 0.0794
+    },
+    {
+      "hz": 327.73,
+      "centsOff": -10.0,
+      "label": "E -10c",
+      "corr": 0.0551
+    }
+  ],
+  "declaredScaleId": "E_BASS",
+  "vocalOnsetsCount": 424
+}

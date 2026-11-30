@@ -1,0 +1,40 @@
+{
+  "id": "tu-mile-dil-khile",
+  "estBpm": 97.14,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.62,
+  "beatSource": "mix",
+  "numBeats": 208,
+  "numDownbeats": 59,
+  "concertSaHz": 615.11,
+  "concertSaCentsOffset": -20.0,
+  "tonicLabel": "D# -20c",
+  "tonicCandidates": [
+    {
+      "hz": 615.11,
+      "centsOff": -20.0,
+      "label": "D# -20c",
+      "corr": 0.081
+    },
+    {
+      "hz": 460.81,
+      "centsOff": -20.0,
+      "label": "A# -20c",
+      "corr": 0.071
+    },
+    {
+      "hz": 514.26,
+      "centsOff": -30.0,
+      "label": "C -30c",
+      "corr": 0.0667
+    },
+    {
+      "hz": 548.0,
+      "centsOff": -20.0,
+      "label": "C# -20c",
+      "corr": 0.0598
+    }
+  ],
+  "declaredScaleId": "C_SHARP_MEDIUM",
+  "vocalOnsetsCount": 448
+}

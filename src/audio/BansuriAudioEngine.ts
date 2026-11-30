@@ -1490,7 +1490,8 @@ class BansuriAudioEngine {
     if (!this.ctx || !this.tablaBus) return;
     if (this.mutes.tabla || this.volumes.tabla <= 0.001) return;
 
-    const step = ((beatNumber % song.beatsPerBar) + song.beatsPerBar) % song.beatsPerBar;
+    const shifted = beatNumber - Math.round(song.pickupBeats ?? 0);
+    const step = ((shifted % song.beatsPerBar) + song.beatsPerBar) % song.beatsPerBar;
     let effectiveRootHz = song.scale.rootHz;
     if (song.droneSwara) {
       const semi = SWARA_META[song.droneSwara].semitonesFromSa;
@@ -1514,6 +1515,18 @@ class BansuriAudioEngine {
         this.playDayan(dayanHz * 1.18, 0.4, true);
       } else {
         this.playDayan(dayanHz * 1.02, 0.45, false);
+      }
+    } else if (song.tala === 'rupak') {
+      // Rupak (7 beats: 3 + 2 + 2 -> Tin Tin Na | Dhin Na | Dhin Na)
+      if (step === 0) {
+        this.playDayan(dayanHz * 1.15, 0.72, true);
+      } else if (step === 1) {
+        this.playDayan(dayanHz * 1.15, 0.5, true);
+      } else if (step === 2 || step === 4 || step === 6) {
+        this.playDayan(dayanHz * 1.02, step === 4 ? 0.55 : 0.5, false);
+      } else {
+        this.playBayan(step === 3 ? 0.85 : 0.8);
+        this.playDayan(dayanHz, step === 3 ? 0.75 : 0.72, false);
       }
     } else {
       if (step === 0) {

@@ -1,0 +1,34 @@
+{
+  "id": "tujhe-dekha-to",
+  "estBpm": 99.19,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.82,
+  "beatSource": "drums",
+  "numBeats": 170,
+  "numDownbeats": 62,
+  "concertSaHz": 445.11,
+  "concertSaCentsOffset": 20.0,
+  "tonicLabel": "A +20c",
+  "tonicCandidates": [
+    {
+      "hz": 445.11,
+      "centsOff": 20.0,
+      "label": "A +20c",
+      "corr": 0.0926
+    },
+    {
+      "hz": 333.46,
+      "centsOff": 20.0,
+      "label": "E +20c",
+      "corr": 0.0893
+    },
+    {
+      "hz": 297.08,
+      "centsOff": 20.0,
+      "label": "D +20c",
+      "corr": 0.0766
+    }
+  ],
+  "declaredScaleId": "E_BASS",
+  "vocalOnsetsCount": 517
+}

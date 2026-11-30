@@ -1,0 +1,40 @@
+{
+  "id": "hothon-se-chhoo-lo-tum",
+  "estBpm": 93.3,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.88,
+  "beatSource": "mix",
+  "numBeats": 233,
+  "numDownbeats": 58,
+  "concertSaHz": 291.97,
+  "concertSaCentsOffset": -10.0,
+  "tonicLabel": "D -10c",
+  "tonicCandidates": [
+    {
+      "hz": 291.97,
+      "centsOff": -10.0,
+      "label": "D -10c",
+      "corr": 0.0996
+    },
+    {
+      "hz": 392.0,
+      "centsOff": 0.0,
+      "label": "G +0c",
+      "corr": 0.0689
+    },
+    {
+      "hz": 440.0,
+      "centsOff": 0.0,
+      "label": "A +0c",
+      "corr": 0.0661
+    },
+    {
+      "hz": 369.99,
+      "centsOff": 0.0,
+      "label": "F# +0c",
+      "corr": 0.0597
+    }
+  ],
+  "declaredScaleId": "F_SHARP_MEDIUM",
+  "vocalOnsetsCount": 561
+}

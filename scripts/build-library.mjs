@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const DUMP_PATH = path.resolve('data/notesandsargam-dump.json');
 const MIR_CACHE_PATH = path.resolve('data/mir-bpm-cache.json');
+const MIR_ALIGNED_OVERRIDES_PATH = path.resolve('data/mir-aligned-overrides.json');
 const OVERRIDES_PATH = path.resolve('data/song-overrides.json');
 const OUT_DIR = path.resolve('public/data');
 const OUT_PATH = path.join(OUT_DIR, 'library.json');
@@ -10,6 +11,9 @@ const OUT_PATH = path.join(OUT_DIR, 'library.json');
 const dump = JSON.parse(fs.readFileSync(DUMP_PATH, 'utf8'));
 const mirCache = fs.existsSync(MIR_CACHE_PATH)
   ? JSON.parse(fs.readFileSync(MIR_CACHE_PATH, 'utf8'))
+  : {};
+const mirAlignedOverrides = fs.existsSync(MIR_ALIGNED_OVERRIDES_PATH)
+  ? JSON.parse(fs.readFileSync(MIR_ALIGNED_OVERRIDES_PATH, 'utf8'))
   : {};
 const songOverrides = fs.existsSync(OVERRIDES_PATH)
   ? JSON.parse(fs.readFileSync(OVERRIDES_PATH, 'utf8'))
@@ -1023,6 +1027,8 @@ function compileSongFromLines({
   maModeOverride = null,
   bpm,
   tala,
+  pickupBeats = 0,
+  mirAlignedOverride = null,
   url,
   ytId,
   categoryIds,
@@ -1048,7 +1054,7 @@ function compileSongFromLines({
     westernSwaraMap: westernInfo?.swaraMap || null,
   };
 
-  const beatsPerBar = tala === 'dadra' ? 6 : 8;
+  const beatsPerBar = tala === 'dadra' ? 6 : tala === 'rupak' ? 7 : 8;
 
   const firstSthayiIdx = lines.findIndex((l) =>
     /^(sthayi|mukhda|pallavi)\s*[:.\-\d]*$/i.test(l.trim())
@@ -1139,7 +1145,7 @@ function compileSongFromLines({
         : [];
 
     const lineStartIdx = rawNotes.length;
-    const phraseQuantum = tala === 'dadra' ? 6 : 4;
+    const phraseQuantum = tala === 'dadra' ? 6 : tala === 'rupak' ? 7 : 4;
     let lineStartBeat = Math.round(cursorBeat / phraseQuantum) * phraseQuantum;
     if (lineStartBeat < cursorBeat - 0.001) {
       lineStartBeat = Math.ceil(cursorBeat / phraseQuantum) * phraseQuantum;
@@ -1273,6 +1279,40 @@ function compileSongFromLines({
   totalClampedNotes += enforcePlayableRange(rawNotes);
   recomputeOrnaments(rawNotes);
 
+  if (mirAlignedOverride?.alignedSlice?.length >= 12) {
+    const slice = mirAlignedOverride.alignedSlice;
+    const firstIdx = slice[0].origIdx;
+    const lastIdx = slice[slice.length - 1].origIdx;
+    if (firstIdx >= 0 && lastIdx < rawNotes.length && firstIdx < lastIdx) {
+      const baseBeat = Math.round(rawNotes[firstIdx].startBeat * 8) / 8;
+      const origSliceStart = rawNotes[firstIdx].startBeat;
+      const origSliceEnd = rawNotes[lastIdx].startBeat + rawNotes[lastIdx].durationBeats;
+      for (const item of slice) {
+        const n = rawNotes[item.origIdx];
+        if (n) {
+          n.startBeat = Number((baseBeat + item.startBeat).toFixed(3));
+          n.durationBeats = item.durationBeats;
+        }
+      }
+      const newSliceEnd = rawNotes[lastIdx].startBeat + rawNotes[lastIdx].durationBeats;
+      const deltaShift = Number((newSliceEnd - origSliceEnd).toFixed(3));
+      if (Math.abs(deltaShift) > 1e-6) {
+        for (let k = lastIdx + 1; k < rawNotes.length; k++) {
+          rawNotes[k].startBeat = Number((rawNotes[k].startBeat + deltaShift).toFixed(3));
+        }
+        for (const sec of sectionStarts) {
+          if (sec.startBeat >= origSliceEnd - 0.001) {
+            sec.startBeat = Number((sec.startBeat + deltaShift).toFixed(3));
+          } else if (sec.startBeat >= origSliceStart - 0.001) {
+            const firstAfter = rawNotes.find((n, idx) => idx >= firstIdx && n.startBeat >= baseBeat - 0.001);
+            if (firstAfter) sec.startBeat = firstAfter.startBeat;
+          }
+        }
+        cursorBeat = Math.max(0, Number((cursorBeat + deltaShift).toFixed(3)));
+      }
+    }
+  }
+
   const finalRaga =
     ragaRaw === 'Hindustani Sargam' ? inferThaatFromNotes(rawNotes) : ragaRaw;
 
@@ -1349,6 +1389,7 @@ function compileSongFromLines({
     r: truncateAtWord(finalRaga, 36),
     tl: tala,
     bpm,
+    ...(pickupBeats > 0 ? { pb: Number(pickupBeats.toFixed(3)) } : {}),
     url,
     ...(ytId ? { yt: ytId } : {}),
     tb: totalBeats,
@@ -1457,10 +1498,15 @@ function parsePostToCompactSong(post) {
     era === 'Retro Classics' ? 'G_BASS' : era === 'Modern Bollywood' ? 'E_BASS' : 'C_MEDIUM';
   const scaleId = explicitScale || westernFallback || fallbackScale;
 
+  const mirAligned = mirAlignedOverrides[slug] || null;
   const known = KNOWN_BPMS[slug];
   let bpm = override?.bpm ?? known?.bpm ?? 92;
   let tala = override?.tala ?? known?.tala ?? 'keherwa';
-  if (!override?.bpm && !known) {
+  const pickupBeats = mirAligned?.pickupBeats ?? 0;
+  if (mirAligned) {
+    bpm = mirAligned.bpm;
+    tala = mirAligned.tala;
+  } else if (!override?.bpm && !known) {
     const pipeLines = sargamLineList.filter((l) => l.includes('|'));
     const threeCellRatio =
       pipeLines.length >= 3
@@ -1520,6 +1566,8 @@ function parsePostToCompactSong(post) {
     maModeOverride: override?.maMode || null,
     bpm,
     tala,
+    pickupBeats,
+    mirAlignedOverride: mirAligned,
     url: post.link,
     ytId,
     categoryIds: post.categories,

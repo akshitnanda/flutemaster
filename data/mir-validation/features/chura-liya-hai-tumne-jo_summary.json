@@ -1,0 +1,40 @@
+{
+  "id": "chura-liya-hai-tumne-jo",
+  "estBpm": 160.65,
+  "estTala": "keherwa",
+  "tempoDriftStd": 4.82,
+  "beatSource": "mix",
+  "numBeats": 359,
+  "numDownbeats": 93,
+  "concertSaHz": 293.66,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "D +0c",
+  "tonicCandidates": [
+    {
+      "hz": 293.66,
+      "centsOff": 0.0,
+      "label": "D +0c",
+      "corr": 0.1483
+    },
+    {
+      "hz": 440.0,
+      "centsOff": 0.0,
+      "label": "A +0c",
+      "corr": 0.1045
+    },
+    {
+      "hz": 329.63,
+      "centsOff": 0.0,
+      "label": "E +0c",
+      "corr": 0.0875
+    },
+    {
+      "hz": 417.71,
+      "centsOff": 10.0,
+      "label": "G# +10c",
+      "corr": 0.0152
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 427
+}

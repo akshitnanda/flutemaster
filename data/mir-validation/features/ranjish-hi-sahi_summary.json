@@ -1,0 +1,40 @@
+{
+  "id": "ranjish-hi-sahi",
+  "estBpm": 144.78,
+  "estTala": "dadra",
+  "tempoDriftStd": 4.65,
+  "beatSource": "mix",
+  "numBeats": 275,
+  "numDownbeats": 137,
+  "concertSaHz": 412.91,
+  "concertSaCentsOffset": -10.0,
+  "tonicLabel": "G# -10c",
+  "tonicCandidates": [
+    {
+      "hz": 412.91,
+      "centsOff": -10.0,
+      "label": "G# -10c",
+      "corr": 0.0872
+    },
+    {
+      "hz": 274.0,
+      "centsOff": -20.0,
+      "label": "C# -20c",
+      "corr": 0.082
+    },
+    {
+      "hz": 309.34,
+      "centsOff": -10.0,
+      "label": "D# -10c",
+      "corr": 0.0806
+    },
+    {
+      "hz": 367.86,
+      "centsOff": -10.0,
+      "label": "F# -10c",
+      "corr": 0.0524
+    }
+  ],
+  "declaredScaleId": "F_SHARP_MEDIUM",
+  "vocalOnsetsCount": 597
+}

@@ -66,7 +66,7 @@ export type SongEra =
   | 'Modern Bollywood'
   | 'Devotional & Tunes';
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced';
-export type TalaType = 'keherwa' | 'dadra';
+export type TalaType = 'keherwa' | 'dadra' | 'rupak';
 
 export interface BansuriScale {
   id: string;
@@ -95,6 +95,7 @@ export interface Song {
   talaLabel: string;
   beatsPerBar: number;
   bpm: number;
+  pickupBeats?: number;
   description: string;
   featured?: boolean;
   sourceUrl?: string;

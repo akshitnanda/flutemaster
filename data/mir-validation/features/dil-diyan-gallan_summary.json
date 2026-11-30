@@ -1,0 +1,40 @@
+{
+  "id": "dil-diyan-gallan",
+  "estBpm": 105.0,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.94,
+  "beatSource": "drums",
+  "numBeats": 186,
+  "numDownbeats": 51,
+  "concertSaHz": 392.0,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "G +0c",
+  "tonicCandidates": [
+    {
+      "hz": 392.0,
+      "centsOff": 0.0,
+      "label": "G +0c",
+      "corr": 0.1199
+    },
+    {
+      "hz": 293.66,
+      "centsOff": 0.0,
+      "label": "D +0c",
+      "corr": 0.1103
+    },
+    {
+      "hz": 440.0,
+      "centsOff": 0.0,
+      "label": "A +0c",
+      "corr": 0.102
+    },
+    {
+      "hz": 329.63,
+      "centsOff": 0.0,
+      "label": "E +0c",
+      "corr": 0.0786
+    }
+  ],
+  "declaredScaleId": "E_BASS",
+  "vocalOnsetsCount": 577
+}

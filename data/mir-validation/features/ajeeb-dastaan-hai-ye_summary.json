@@ -1,0 +1,40 @@
+{
+  "id": "ajeeb-dastaan-hai-ye",
+  "estBpm": 99.03,
+  "estTala": "dadra",
+  "tempoDriftStd": 2.17,
+  "beatSource": "mix",
+  "numBeats": 246,
+  "numDownbeats": 61,
+  "concertSaHz": 702.5,
+  "concertSaCentsOffset": 10.0,
+  "tonicLabel": "F +10c",
+  "tonicCandidates": [
+    {
+      "hz": 702.5,
+      "centsOff": 10.0,
+      "label": "F +10c",
+      "corr": 0.0804
+    },
+    {
+      "hz": 468.86,
+      "centsOff": 10.0,
+      "label": "A# +10c",
+      "corr": 0.0765
+    },
+    {
+      "hz": 526.28,
+      "centsOff": 10.0,
+      "label": "C +10c",
+      "corr": 0.0742
+    },
+    {
+      "hz": 557.58,
+      "centsOff": 10.0,
+      "label": "C# +10c",
+      "corr": 0.0491
+    }
+  ],
+  "declaredScaleId": "C_SHARP_MEDIUM",
+  "vocalOnsetsCount": 440
+}

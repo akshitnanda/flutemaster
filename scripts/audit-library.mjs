@@ -56,13 +56,29 @@ for (const song of lib) {
     seenHashes.set(melHash, song.id);
   }
 
+  const validTala = song.tl === 'keherwa' || song.tl === 'dadra' || song.tl === 'rupak';
+  if (!validTala) {
+    failures.push(`Invalid tala in ${song.id}: ${song.tl}`);
+  }
+  const beatsPerBar = song.tl === 'dadra' ? 6 : song.tl === 'rupak' ? 7 : 8;
+  if (song.pb !== undefined) {
+    if (
+      typeof song.pb !== 'number' ||
+      song.pb < 0 ||
+      song.pb >= beatsPerBar ||
+      Math.abs(song.pb * 8 - Math.round(song.pb * 8)) > 0.001
+    ) {
+      failures.push(`Invalid pickupBeats (pb) in ${song.id}: pb=${song.pb} (beatsPerBar=${beatsPerBar})`);
+    }
+  }
+
   let prevEnd = -1;
   let totalNoteBeats = 0;
   for (let i = 0; i < song.n.length; i++) {
     const [sw, oct, st, dur, lyr, _br, ornType, graceSw, graceOct] = song.n[i];
     totalNoteBeats += dur;
 
-    if (Math.abs(st * 4 - Math.round(st * 4)) > 0.001 || Math.abs(dur * 4 - Math.round(dur * 4)) > 0.001) {
+    if (Math.abs(st * 8 - Math.round(st * 8)) > 0.001 || Math.abs(dur * 8 - Math.round(dur * 8)) > 0.001) {
       offGridNotes++;
       if (offGridNotes <= 10) {
         failures.push(`Off-grid note in ${song.id}#${i}: st=${st} dur=${dur}`);
