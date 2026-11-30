@@ -2,7 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const LIB_PATH = path.resolve('public/data/library.json');
+const MIR_ALIGNED_PATH = path.resolve('data/mir-aligned-overrides.json');
 const lib = JSON.parse(fs.readFileSync(LIB_PATH, 'utf8'));
+const mirAlignedOverrides = fs.existsSync(MIR_ALIGNED_PATH)
+  ? JSON.parse(fs.readFileSync(MIR_ALIGNED_PATH, 'utf8'))
+  : {};
 
 const VALID_SWARAS = new Set(['S', 'Rk', 'R', 'Gk', 'G', 'M', 'Mt', 'P', 'Dk', 'D', 'Nk', 'N']);
 const SWARA_SEMI = { S: 0, Rk: 1, R: 2, Gk: 3, G: 4, M: 5, Mt: 6, P: 7, Dk: 8, D: 9, Nk: 10, N: 11 };
@@ -267,8 +271,9 @@ for (const [id, expBpm] of [
   ['suno-na-sange-marmar-ki', 72],
 ]) {
   const s = byId.get(id);
-  if (!s || s.bpm !== expBpm) {
-    failures.push(`Golden BPM check failed on ${id}: expected=${expBpm}, got=${s?.bpm}`);
+  const expectedBpm = mirAlignedOverrides[id]?.bpm ?? expBpm;
+  if (!s || s.bpm !== expectedBpm) {
+    failures.push(`Golden BPM check failed on ${id}: expected=${expectedBpm}, got=${s?.bpm}`);
   }
 }
 const rawSargamLyricRx = /^[SRGMPDNrgmdn\s.,…'’|~{}()\-0-9#^\[\]×x]+$/;

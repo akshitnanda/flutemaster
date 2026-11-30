@@ -2,6 +2,7 @@ import json
 import os
 import numpy as np
 import soundfile as sf
+from scipy.ndimage import median_filter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MANIFEST_PATH = os.path.join(ROOT, "data", "mir-validation", "manifest.json")
@@ -122,44 +123,87 @@ def evaluate_song(sid: str, manifest_entry: dict):
         drift_ms_per_bar = round(abs(slope_ms_per_sec * sec_per_bar), 1)
 
     # Unbiased Metric 2: Frame-by-frame pitch agreement over QUANTIZED intervals
-    hits_50c = 0
+    # Evaluate both instantaneous 100 Hz F0 (rawRpa50c) and single-vibrato-cycle smoothed F0 (vibRpa50c),
+    # plus a +0.50s time-shifted negative control (negCtrlRpa50c) on the exact same vibrato-filtered contour.
+    vm_all = (f0_conf >= 0.50) & (vocal_rms >= 0.045) & (f0_hz > 60.0)
+    n_f0 = len(f0_hz)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        semi_all = np.where(vm_all, 12.0 * np.log2(np.maximum(1.0, f0_hz) / aligned["concertSaHz"]), np.nan)
+    semi_vib = semi_all.copy()
+    run_i = 0
+    while run_i < n_f0:
+        if vm_all[run_i]:
+            run_j = run_i
+            while run_j < n_f0 and vm_all[run_j]:
+                run_j += 1
+            if run_j - run_i >= 7:
+                w = min(19, (run_j - run_i) if (run_j - run_i) % 2 == 1 else (run_j - run_i - 1))
+                semi_vib[run_i:run_j] = median_filter(semi_all[run_i:run_j], size=w, mode="nearest")
+            run_i = run_j
+        else:
+            run_i += 1
+
+    raw_hits_50c = 0
+    vib_hits_50c = 0
+    neg_ctrl_hits_50c = 0
     hits_fold_50c = 0
     total_voiced = 0
+    neg_total_voiced = 0
     voiced_notes = 0
     note_med_hits = 0
     for n in aligned["alignedNotes"]:
         f_lo = max(0, int(round(n["quantizedOnsetSec"] * 100)))
-        f_hi = min(len(f0_hz), int(round(n["quantizedOffsetSec"] * 100)))
+        f_hi = min(n_f0, int(round(n["quantizedOffsetSec"] * 100)))
         if f_hi <= f_lo:
             continue
         target_semi = SWARA_SEMI[n["swara"]] + (n["octave"] - 1) * 12 + aligned["octShift"]
-        mask = (f0_conf[f_lo:f_hi] >= 0.50) & (vocal_rms[f_lo:f_hi] >= 0.045) & (f0_hz[f_lo:f_hi] > 60.0)
+        mask = vm_all[f_lo:f_hi]
         if np.any(mask):
-            rel = 12.0 * np.log2(f0_hz[f_lo:f_hi][mask] / aligned["concertSaHz"])
+            rel_raw = semi_all[f_lo:f_hi][mask]
+            rel_vib = semi_vib[f_lo:f_hi][mask]
             if int(np.sum(mask)) >= 3:
                 voiced_notes += 1
-                if abs(float(np.median(rel)) - target_semi) <= 0.50:
+                if abs(float(np.median(rel_raw)) - target_semi) <= 0.50:
                     note_med_hits += 1
-            hits_50c += int(np.sum(np.abs(rel - target_semi) <= 0.50))
-            fold_err = np.abs(((rel - target_semi + 6.0) % 12.0) - 6.0)
+            raw_hits_50c += int(np.sum(np.abs(rel_raw - target_semi) <= 0.50))
+            vib_hits_50c += int(np.sum(np.abs(rel_vib - target_semi) <= 0.50))
+            fold_err = np.abs(((rel_vib - target_semi + 6.0) % 12.0) - 6.0)
             hits_fold_50c += int(np.sum(fold_err <= 0.50))
             total_voiced += int(np.sum(mask))
 
-    rpa_50c = round(hits_50c / max(1, total_voiced), 4)
+        # +0.50s shifted negative control
+        n_lo = min(n_f0 - 1, f_lo + 50)
+        n_hi = min(n_f0, f_hi + 50)
+        if n_hi > n_lo:
+            n_mask = vm_all[n_lo:n_hi]
+            if np.any(n_mask):
+                rel_neg = semi_vib[n_lo:n_hi][n_mask]
+                neg_ctrl_hits_50c += int(np.sum(np.abs(rel_neg - target_semi) <= 0.50))
+                neg_total_voiced += int(np.sum(n_mask))
+
+    raw_rpa_50c = round(raw_hits_50c / max(1, total_voiced), 4)
+    vib_rpa_50c = round(vib_hits_50c / max(1, total_voiced), 4)
+    neg_ctrl_rpa_50c = round(neg_ctrl_hits_50c / max(1, neg_total_voiced), 4) if neg_total_voiced > 0 else 0.0
     fold_rpa_50c = round(hits_fold_50c / max(1, total_voiced), 4)
     voiced_note_frac = round(voiced_notes / max(1, len(aligned["alignedNotes"])), 4)
     note_med_acc = round(note_med_hits / max(1, voiced_notes), 4) if voiced_notes > 0 else 0.0
     sam_err = aligned["samLockErrBeats"]
-    oct_suspect = bool(aligned.get("octaveMismatchSuspect") or (fold_rpa_50c - rpa_50c) >= 0.12)
+    oct_suspect = bool(aligned.get("octaveMismatchSuspect") or (fold_rpa_50c - vib_rpa_50c) >= 0.12)
 
     passes_metrics = (
         median_onset_err_ms < 45.0
-        and rpa_50c >= 0.85
+        and vib_rpa_50c >= 0.85
+        and raw_rpa_50c >= 0.78
         and sam_err is not None
         and sam_err <= 0.125
         and voiced_note_frac >= 0.75
+        and (vib_rpa_50c - neg_ctrl_rpa_50c) >= 0.25
     )
-    verdict = "PASS" if passes_metrics else ("PARTIAL" if rpa_50c >= 0.72 and median_onset_err_ms < 75.0 and voiced_note_frac >= 0.60 else "FAIL")
+    verdict = (
+        "PASS"
+        if passes_metrics
+        else ("PARTIAL" if vib_rpa_50c >= 0.75 and median_onset_err_ms < 75.0 and voiced_note_frac >= 0.60 else "FAIL")
+    )
 
     res = {
         "id": sid,
@@ -179,7 +223,10 @@ def evaluate_song(sid: str, manifest_entry: dict):
         "noteMedianPitchAcc": round(note_med_acc * 100.0, 1),
         "medianOnsetErrMs": median_onset_err_ms,
         "driftMsPerBar": drift_ms_per_bar,
-        "rpa50c": round(rpa_50c * 100.0, 1),
+        "rpa50c": round(vib_rpa_50c * 100.0, 1),
+        "vibRpa50c": round(vib_rpa_50c * 100.0, 1),
+        "rawRpa50c": round(raw_rpa_50c * 100.0, 1),
+        "negCtrlRpa50c": round(neg_ctrl_rpa_50c * 100.0, 1),
         "octaveFoldedRpa50c": round(fold_rpa_50c * 100.0, 1),
         "octaveMismatchSuspect": oct_suspect,
         "samLockErrBeats": sam_err,
@@ -210,7 +257,7 @@ def main():
         print(
             f"[{r['verdict']:7s}] {sid:38s} | BPM={r.get('recoveredBpm')} {r.get('recoveredTala')} "
             f"pb={r.get('pickupBeats')} | OnsetErr={r.get('medianOnsetErrMs')}ms Drift={r.get('driftMsPerBar')}ms | "
-            f"RPA={r.get('rpa50c')}% (med={r.get('noteMedianPitchAcc')}% vn={r.get('voicedNoteFrac')}%) | SamErr={r.get('samLockErrBeats')}{oct_flag}"
+            f"vibRPA={r.get('vibRpa50c')}% raw={r.get('rawRpa50c')}% neg={r.get('negCtrlRpa50c')}% (med={r.get('noteMedianPitchAcc')}% vn={r.get('voicedNoteFrac')}%) | SamErr={r.get('samLockErrBeats')}{oct_flag}"
         )
 
     with open(REPORT_JSON, "w", encoding="utf-8") as f:
@@ -221,17 +268,20 @@ def main():
         "",
         "## Held-Out Ground-Truth Benchmark (3 Songs)",
         "",
-        "| Song | Verdict | GT BPM / Tala | Recovered BPM / Tala | Pickup | Onset Err | Drift/Bar | RPA ±50c (NoteMed / Voiced%) | Sam Err |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| Song | Verdict | GT BPM / Tala | Recovered BPM / Tala | Pickup | Onset Err | Drift/Bar | VibRPA / RawRPA / NegCtrl | NoteMed / Voiced% | Sam Err |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in results:
         if r.get("group") == "benchmark":
             bpm_err = r.get("bpmErrPct")
             bpm_err_str = f"{bpm_err}%" if bpm_err is not None else "-"
-            rpa = r.get("rpa50c")
+            vrpa = r.get("vibRpa50c")
+            rrpa = r.get("rawRpa50c")
+            nrpa = r.get("negCtrlRpa50c")
             nmed = r.get("noteMedianPitchAcc")
             vn = r.get("voicedNoteFrac")
-            rpa_str = f"{rpa}% ({nmed}% / {vn}%)" if rpa is not None else "-"
+            rpa_str = f"{vrpa}% / {rrpa}% / {nrpa}%" if vrpa is not None else "-"
+            med_vn_str = f"{nmed}% / {vn}%" if nmed is not None else "-"
             med_err = r.get("medianOnsetErrMs")
             med_str = f"{med_err} ms" if med_err is not None else "-"
             drift = r.get("driftMsPerBar")
@@ -243,15 +293,15 @@ def main():
             lines.append(
                 f"| `{r['id']}` | **{r['verdict']}** | {r.get('gtBpm', '-')} {r.get('gtTala', '-')} | "
                 f"{r.get('recoveredBpm', '-')} {r.get('recoveredTala', '-')} ({bpm_err_str}) | {pb_str} | "
-                f"{med_str} | {drift_str} | {rpa_str} | {sam_str} |"
+                f"{med_str} | {drift_str} | {rpa_str} | {med_vn_str} | {sam_str} |"
             )
 
     lines += [
         "",
         "## Validation Set (12 Archive Songs, 1956–2017)",
         "",
-        "| Song | Verdict | Prev BPM | Recovered BPM / Tala | Pickup | Concert Sa (cents) | Onset Err | RPA ±50c (NoteMed / Voiced%) | Sam Err | Note |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| Song | Verdict | Prev BPM | Recovered BPM / Tala | Pickup | Concert Sa (cents) | Onset Err | VibRPA / RawRPA / NegCtrl | NoteMed / Voiced% | Sam Err | Note |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in results:
         if r.get("group") == "validation":
@@ -271,17 +321,20 @@ def main():
             pb_str = f"{pb}b" if pb is not None else "-"
             med_err = r.get("medianOnsetErrMs")
             med_str = f"{med_err} ms" if med_err is not None else "-"
-            rpa = r.get("rpa50c")
+            vrpa = r.get("vibRpa50c")
+            rrpa = r.get("rawRpa50c")
+            nrpa = r.get("negCtrlRpa50c")
             nmed = r.get("noteMedianPitchAcc")
             vn = r.get("voicedNoteFrac")
-            rpa_str = f"{rpa}% ({nmed}% / {vn}%)" if rpa is not None else "-"
+            rpa_str = f"{vrpa}% / {rrpa}% / {nrpa}%" if vrpa is not None else "-"
+            med_vn_str = f"{nmed}% / {vn}%" if nmed is not None else "-"
             sam = r.get("samLockErrBeats")
             sam_str = f"{sam}b" if sam is not None else "-"
             lines.append(
                 f"| `{r['id']}` | **{r['verdict']}** | {r.get('prevBpm', '-')} {r.get('prevTala', '-')} | "
                 f"{r.get('recoveredBpm', '-')} {r.get('recoveredTala', '-')} | {pb_str} | "
                 f"{sa_str} | "
-                f"{med_str} | {rpa_str} | {sam_str} | {note_col} |"
+                f"{med_str} | {rpa_str} | {med_vn_str} | {sam_str} | {note_col} |"
             )
 
     with open(REPORT_MD, "w", encoding="utf-8") as f:

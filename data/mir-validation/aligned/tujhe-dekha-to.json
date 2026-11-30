@@ -3,28 +3,28 @@
   "group": "benchmark",
   "status": "ok",
   "recoveredBpm": 99,
-  "rawLocalBpm": 98.71,
+  "rawLocalBpm": 98.75,
   "estTala": "keherwa",
   "beatsPerBar": 8,
-  "pickupBeats": 2.875,
-  "samLockErrBeats": 0.042,
-  "concertSaHz": 332.22,
-  "concertSaCentsOffset": 13.6,
+  "pickupBeats": 3.0,
+  "samLockErrBeats": 0.062,
+  "concertSaHz": 332.33,
+  "concertSaCentsOffset": 14.1,
   "tonicLabel": "E +14c",
   "octShift": -12.0,
   "noteRange": [
     0,
-    33
+    28
   ],
   "windowSec": [
-    81.41,
-    95.311
+    81.422,
+    94.104
   ],
-  "rpa50c": 0.7053,
-  "octaveFoldedRpa50c": 0.7053,
-  "voicedNoteFrac": 0.9697,
+  "rpa50c": 0.8739,
+  "octaveFoldedRpa50c": 0.8739,
+  "voicedNoteFrac": 1.0,
   "octaveMismatchSuspect": false,
-  "meanSemiErr": 0.49,
+  "meanSemiErr": 0.301,
   "alignedNotes": [
     {
       "origIdx": 0,
@@ -34,9 +34,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 81.42,
       "rawOffsetSec": 81.52,
-      "quantizedOnsetSec": 81.41,
-      "quantizedOffsetSec": 81.485,
-      "startBeat": 0.0,
+      "quantizedOnsetSec": 81.4225,
+      "quantizedOffsetSec": 81.4975,
+      "startBeat": 0.125,
       "durationBeats": 0.125
     },
     {
@@ -47,9 +47,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 81.52,
       "rawOffsetSec": 81.62,
-      "quantizedOnsetSec": 81.485,
-      "quantizedOffsetSec": 81.635,
-      "startBeat": 0.125,
+      "quantizedOnsetSec": 81.4975,
+      "quantizedOffsetSec": 81.6475,
+      "startBeat": 0.25,
       "durationBeats": 0.25
     },
     {
@@ -60,9 +60,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 81.62,
       "rawOffsetSec": 81.68,
-      "quantizedOnsetSec": 81.635,
-      "quantizedOffsetSec": 81.785,
-      "startBeat": 0.375,
+      "quantizedOnsetSec": 81.6475,
+      "quantizedOffsetSec": 81.7975,
+      "startBeat": 0.5,
       "durationBeats": 0.25
     },
     {
@@ -73,9 +73,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 81.76,
       "rawOffsetSec": 82.0,
-      "quantizedOnsetSec": 81.785,
-      "quantizedOffsetSec": 82.01,
-      "startBeat": 0.625,
+      "quantizedOnsetSec": 81.7975,
+      "quantizedOffsetSec": 82.0225,
+      "startBeat": 0.75,
       "durationBeats": 0.375
     },
     {
@@ -86,10 +86,10 @@
       "breathAfter": 0,
       "rawOnsetSec": 82.0,
       "rawOffsetSec": 82.36,
-      "quantizedOnsetSec": 82.01,
-      "quantizedOffsetSec": 82.3959,
-      "startBeat": 1.0,
-      "durationBeats": 0.625
+      "quantizedOnsetSec": 82.0225,
+      "quantizedOffsetSec": 82.3313,
+      "startBeat": 1.125,
+      "durationBeats": 0.5
     },
     {
       "origIdx": 5,
@@ -99,10 +99,10 @@
       "breathAfter": 0,
       "rawOnsetSec": 82.36,
       "rawOffsetSec": 82.54,
-      "quantizedOnsetSec": 82.3959,
-      "quantizedOffsetSec": 82.6284,
+      "quantizedOnsetSec": 82.3313,
+      "quantizedOffsetSec": 82.6413,
       "startBeat": 1.625,
-      "durationBeats": 0.375
+      "durationBeats": 0.5
     },
     {
       "origIdx": 6,
@@ -112,9 +112,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 82.64,
       "rawOffsetSec": 83.08,
-      "quantizedOnsetSec": 82.6284,
-      "quantizedOffsetSec": 83.08,
-      "startBeat": 2.0,
+      "quantizedOnsetSec": 82.6413,
+      "quantizedOffsetSec": 83.0925,
+      "startBeat": 2.125,
       "durationBeats": 0.75
     },
     {
@@ -125,9 +125,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 83.08,
       "rawOffsetSec": 83.6,
-      "quantizedOnsetSec": 83.08,
-      "quantizedOffsetSec": 83.605,
-      "startBeat": 2.75,
+      "quantizedOnsetSec": 83.0925,
+      "quantizedOffsetSec": 83.6175,
+      "startBeat": 2.875,
       "durationBeats": 0.875
     },
     {
@@ -138,9 +138,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 83.6,
       "rawOffsetSec": 83.78,
-      "quantizedOnsetSec": 83.605,
-      "quantizedOffsetSec": 83.755,
-      "startBeat": 3.625,
+      "quantizedOnsetSec": 83.6175,
+      "quantizedOffsetSec": 83.7675,
+      "startBeat": 3.75,
       "durationBeats": 0.25
     },
     {
@@ -151,9 +151,9 @@
       "breathAfter": 1,
       "rawOnsetSec": 83.78,
       "rawOffsetSec": 85.58,
-      "quantizedOnsetSec": 83.755,
-      "quantizedOffsetSec": 85.5709,
-      "startBeat": 3.875,
+      "quantizedOnsetSec": 83.7675,
+      "quantizedOffsetSec": 85.5838,
+      "startBeat": 4.0,
       "durationBeats": 3.0
     },
     {
@@ -164,9 +164,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 85.72,
       "rawOffsetSec": 86.08,
-      "quantizedOnsetSec": 85.725,
-      "quantizedOffsetSec": 86.1,
-      "startBeat": 7.125,
+      "quantizedOnsetSec": 85.7375,
+      "quantizedOffsetSec": 86.1125,
+      "startBeat": 7.25,
       "durationBeats": 0.625
     },
     {
@@ -177,9 +177,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 86.08,
       "rawOffsetSec": 86.58,
-      "quantizedOnsetSec": 86.1,
-      "quantizedOffsetSec": 86.55,
-      "startBeat": 7.75,
+      "quantizedOnsetSec": 86.1125,
+      "quantizedOffsetSec": 86.5625,
+      "startBeat": 7.875,
       "durationBeats": 0.75
     },
     {
@@ -190,9 +190,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 86.58,
       "rawOffsetSec": 86.82,
-      "quantizedOnsetSec": 86.55,
-      "quantizedOffsetSec": 86.85,
-      "startBeat": 8.5,
+      "quantizedOnsetSec": 86.5625,
+      "quantizedOffsetSec": 86.8625,
+      "startBeat": 8.625,
       "durationBeats": 0.5
     },
     {
@@ -203,9 +203,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 86.84,
       "rawOffsetSec": 87.16,
-      "quantizedOnsetSec": 86.85,
-      "quantizedOffsetSec": 87.1584,
-      "startBeat": 9.0,
+      "quantizedOnsetSec": 86.8625,
+      "quantizedOffsetSec": 87.1713,
+      "startBeat": 9.125,
       "durationBeats": 0.5
     },
     {
@@ -216,9 +216,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 87.16,
       "rawOffsetSec": 87.36,
-      "quantizedOnsetSec": 87.1584,
-      "quantizedOffsetSec": 87.3909,
-      "startBeat": 9.5,
+      "quantizedOnsetSec": 87.1713,
+      "quantizedOffsetSec": 87.4038,
+      "startBeat": 9.625,
       "durationBeats": 0.375
     },
     {
@@ -229,9 +229,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 87.38,
       "rawOffsetSec": 87.9,
-      "quantizedOnsetSec": 87.3909,
-      "quantizedOffsetSec": 87.92,
-      "startBeat": 9.875,
+      "quantizedOnsetSec": 87.4038,
+      "quantizedOffsetSec": 87.9325,
+      "startBeat": 10.0,
       "durationBeats": 0.875
     },
     {
@@ -242,9 +242,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 87.9,
       "rawOffsetSec": 88.54,
-      "quantizedOnsetSec": 87.92,
-      "quantizedOffsetSec": 88.52,
-      "startBeat": 10.75,
+      "quantizedOnsetSec": 87.9325,
+      "quantizedOffsetSec": 88.5325,
+      "startBeat": 10.875,
       "durationBeats": 1.0
     },
     {
@@ -255,9 +255,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 88.54,
       "rawOffsetSec": 88.78,
-      "quantizedOnsetSec": 88.52,
-      "quantizedOffsetSec": 88.745,
-      "startBeat": 11.75,
+      "quantizedOnsetSec": 88.5325,
+      "quantizedOffsetSec": 88.7575,
+      "startBeat": 11.875,
       "durationBeats": 0.375
     },
     {
@@ -268,10 +268,10 @@
       "breathAfter": 1,
       "rawOnsetSec": 88.78,
       "rawOffsetSec": 89.92,
-      "quantizedOnsetSec": 88.745,
-      "quantizedOffsetSec": 89.87,
-      "startBeat": 12.125,
-      "durationBeats": 1.875
+      "quantizedOnsetSec": 88.7575,
+      "quantizedOffsetSec": 89.9575,
+      "startBeat": 12.25,
+      "durationBeats": 2.0
     },
     {
       "origIdx": 19,
@@ -281,9 +281,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 90.48,
       "rawOffsetSec": 90.88,
-      "quantizedOnsetSec": 90.47,
-      "quantizedOffsetSec": 90.8559,
-      "startBeat": 15.0,
+      "quantizedOnsetSec": 90.4825,
+      "quantizedOffsetSec": 90.8688,
+      "startBeat": 15.125,
       "durationBeats": 0.625
     },
     {
@@ -294,9 +294,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 90.88,
       "rawOffsetSec": 91.04,
-      "quantizedOnsetSec": 90.8559,
-      "quantizedOffsetSec": 91.0109,
-      "startBeat": 15.625,
+      "quantizedOnsetSec": 90.8688,
+      "quantizedOffsetSec": 91.0238,
+      "startBeat": 15.75,
       "durationBeats": 0.25
     },
     {
@@ -307,10 +307,10 @@
       "breathAfter": 0,
       "rawOnsetSec": 91.04,
       "rawOffsetSec": 91.58,
-      "quantizedOnsetSec": 91.0109,
-      "quantizedOffsetSec": 91.615,
-      "startBeat": 15.875,
-      "durationBeats": 1.0
+      "quantizedOnsetSec": 91.0238,
+      "quantizedOffsetSec": 91.5525,
+      "startBeat": 16.0,
+      "durationBeats": 0.875
     },
     {
       "origIdx": 22,
@@ -320,10 +320,10 @@
       "breathAfter": 0,
       "rawOnsetSec": 91.58,
       "rawOffsetSec": 92.02,
-      "quantizedOnsetSec": 91.615,
-      "quantizedOffsetSec": 91.9984,
+      "quantizedOnsetSec": 91.5525,
+      "quantizedOffsetSec": 92.0112,
       "startBeat": 16.875,
-      "durationBeats": 0.625
+      "durationBeats": 0.75
     },
     {
       "origIdx": 23,
@@ -333,9 +333,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 92.02,
       "rawOffsetSec": 92.38,
-      "quantizedOnsetSec": 91.9984,
-      "quantizedOffsetSec": 92.3859,
-      "startBeat": 17.5,
+      "quantizedOnsetSec": 92.0112,
+      "quantizedOffsetSec": 92.3988,
+      "startBeat": 17.625,
       "durationBeats": 0.625
     },
     {
@@ -346,9 +346,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 92.38,
       "rawOffsetSec": 92.82,
-      "quantizedOnsetSec": 92.3859,
-      "quantizedOffsetSec": 92.8509,
-      "startBeat": 18.125,
+      "quantizedOnsetSec": 92.3988,
+      "quantizedOffsetSec": 92.8638,
+      "startBeat": 18.25,
       "durationBeats": 0.75
     },
     {
@@ -359,9 +359,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 92.84,
       "rawOffsetSec": 93.38,
-      "quantizedOnsetSec": 92.8509,
-      "quantizedOffsetSec": 93.3934,
-      "startBeat": 18.875,
+      "quantizedOnsetSec": 92.8638,
+      "quantizedOffsetSec": 93.4062,
+      "startBeat": 19.0,
       "durationBeats": 0.875
     },
     {
@@ -372,9 +372,9 @@
       "breathAfter": 0,
       "rawOnsetSec": 93.38,
       "rawOffsetSec": 93.58,
-      "quantizedOnsetSec": 93.3934,
-      "quantizedOffsetSec": 93.5484,
-      "startBeat": 19.75,
+      "quantizedOnsetSec": 93.4062,
+      "quantizedOffsetSec": 93.5613,
+      "startBeat": 19.875,
       "durationBeats": 0.25
     },
     {
@@ -384,76 +384,11 @@
       "lyric": "hum",
       "breathAfter": 1,
       "rawOnsetSec": 93.58,
-      "rawOffsetSec": 94.58,
-      "quantizedOnsetSec": 93.5484,
-      "quantizedOffsetSec": 94.545,
-      "startBeat": 20.0,
-      "durationBeats": 1.625
-    },
-    {
-      "origIdx": 28,
-      "swara": "R",
-      "octave": 1,
-      "lyric": "Te-",
-      "breathAfter": 0,
-      "rawOnsetSec": 94.62,
-      "rawOffsetSec": 94.76,
-      "quantizedOnsetSec": 94.62,
-      "quantizedOffsetSec": 94.77,
-      "startBeat": 21.75,
-      "durationBeats": 0.25
-    },
-    {
-      "origIdx": 29,
-      "swara": "Gk",
-      "octave": 1,
-      "lyric": "-ri",
-      "breathAfter": 0,
-      "rawOnsetSec": 94.76,
-      "rawOffsetSec": 94.98,
-      "quantizedOnsetSec": 94.77,
-      "quantizedOffsetSec": 95.0009,
-      "startBeat": 22.0,
-      "durationBeats": 0.375
-    },
-    {
-      "origIdx": 30,
-      "swara": "M",
-      "octave": 1,
-      "lyric": "baa-",
-      "breathAfter": 0,
-      "rawOnsetSec": 94.98,
-      "rawOffsetSec": 95.08,
-      "quantizedOnsetSec": 95.0009,
-      "quantizedOffsetSec": 95.0784,
-      "startBeat": 22.375,
-      "durationBeats": 0.125
-    },
-    {
-      "origIdx": 31,
-      "swara": "P",
-      "octave": 1,
-      "lyric": "-hon",
-      "breathAfter": 0,
-      "rawOnsetSec": 95.08,
-      "rawOffsetSec": 95.22,
-      "quantizedOnsetSec": 95.0784,
-      "quantizedOffsetSec": 95.2334,
-      "startBeat": 22.5,
-      "durationBeats": 0.25
-    },
-    {
-      "origIdx": 32,
-      "swara": "Nk",
-      "octave": 1,
-      "lyric": "mein",
-      "breathAfter": 0,
-      "rawOnsetSec": 95.24,
-      "rawOffsetSec": 95.28,
-      "quantizedOnsetSec": 95.2334,
-      "quantizedOffsetSec": 95.3109,
-      "startBeat": 22.75,
-      "durationBeats": 0.125
+      "rawOffsetSec": 94.08,
+      "quantizedOnsetSec": 93.5613,
+      "quantizedOffsetSec": 94.1037,
+      "startBeat": 20.125,
+      "durationBeats": 0.875
     }
   ],
   "totalAlignedBeats": 24

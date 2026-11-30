@@ -3,14 +3,14 @@
   "group": "validation",
   "status": "ok",
   "recoveredBpm": 115,
-  "rawLocalBpm": 114.53,
+  "rawLocalBpm": 114.72,
   "estTala": "keherwa",
   "beatsPerBar": 8,
   "pickupBeats": 3.375,
   "samLockErrBeats": 0.042,
-  "concertSaHz": 364.6,
-  "concertSaCentsOffset": -25.4,
-  "tonicLabel": "F# -25c",
+  "concertSaHz": 363.64,
+  "concertSaCentsOffset": -30.0,
+  "tonicLabel": "F# -30c",
   "octShift": -12.0,
   "noteRange": [
     0,
@@ -18,13 +18,13 @@
   ],
   "windowSec": [
     50.397,
-    65.662
+    66.942
   ],
-  "rpa50c": 0.7926,
-  "octaveFoldedRpa50c": 0.7926,
-  "voicedNoteFrac": 0.9714,
+  "rpa50c": 0.9007,
+  "octaveFoldedRpa50c": 0.9007,
+  "voicedNoteFrac": 0.9429,
   "octaveMismatchSuspect": false,
-  "meanSemiErr": 0.343,
+  "meanSemiErr": 0.234,
   "alignedNotes": [
     {
       "origIdx": 0,
@@ -46,11 +46,11 @@
       "lyric": "shaam",
       "breathAfter": 0,
       "rawOnsetSec": 50.58,
-      "rawOffsetSec": 52.12,
+      "rawOffsetSec": 51.52,
       "quantizedOnsetSec": 50.5917,
-      "quantizedOffsetSec": 52.1067,
+      "quantizedOffsetSec": 51.5217,
       "startBeat": 0.375,
-      "durationBeats": 2.875
+      "durationBeats": 1.75
     },
     {
       "origIdx": 2,
@@ -58,11 +58,11 @@
       "octave": 1,
       "lyric": "mastaani",
       "breathAfter": 0,
-      "rawOnsetSec": 52.12,
-      "rawOffsetSec": 52.22,
-      "quantizedOnsetSec": 52.1067,
-      "quantizedOffsetSec": 52.2367,
-      "startBeat": 3.25,
+      "rawOnsetSec": 51.52,
+      "rawOffsetSec": 51.62,
+      "quantizedOnsetSec": 51.5217,
+      "quantizedOffsetSec": 51.6517,
+      "startBeat": 2.125,
       "durationBeats": 0.25
     },
     {
@@ -71,12 +71,12 @@
       "octave": 1,
       "lyric": "",
       "breathAfter": 0,
-      "rawOnsetSec": 52.22,
+      "rawOnsetSec": 51.62,
       "rawOffsetSec": 52.52,
-      "quantizedOnsetSec": 52.2367,
+      "quantizedOnsetSec": 51.6517,
       "quantizedOffsetSec": 52.5617,
-      "startBeat": 3.5,
-      "durationBeats": 0.625
+      "startBeat": 2.375,
+      "durationBeats": 1.75
     },
     {
       "origIdx": 4,
@@ -100,9 +100,9 @@
       "rawOnsetSec": 52.72,
       "rawOffsetSec": 53.44,
       "quantizedOnsetSec": 52.6917,
-      "quantizedOffsetSec": 53.4067,
+      "quantizedOffsetSec": 53.4717,
       "startBeat": 4.375,
-      "durationBeats": 1.375
+      "durationBeats": 1.5
     },
     {
       "origIdx": 6,
@@ -163,11 +163,11 @@
       "lyric": "",
       "breathAfter": 0,
       "rawOnsetSec": 56.5,
-      "rawOffsetSec": 56.8,
+      "rawOffsetSec": 56.64,
       "quantizedOnsetSec": 56.4925,
-      "quantizedOffsetSec": 56.8234,
+      "quantizedOffsetSec": 56.6275,
       "startBeat": 11.625,
-      "durationBeats": 0.625
+      "durationBeats": 0.25
     },
     {
       "origIdx": 11,
@@ -175,12 +175,12 @@
       "octave": 1,
       "lyric": "jaae",
       "breathAfter": 0,
-      "rawOnsetSec": 56.8,
-      "rawOffsetSec": 56.9,
-      "quantizedOnsetSec": 56.8234,
-      "quantizedOffsetSec": 56.8859,
-      "startBeat": 12.25,
-      "durationBeats": 0.125
+      "rawOnsetSec": 56.64,
+      "rawOffsetSec": 56.72,
+      "quantizedOnsetSec": 56.6275,
+      "quantizedOffsetSec": 56.7609,
+      "startBeat": 11.875,
+      "durationBeats": 0.25
     },
     {
       "origIdx": 12,
@@ -188,12 +188,12 @@
       "octave": 1,
       "lyric": "",
       "breathAfter": 0,
-      "rawOnsetSec": 56.9,
+      "rawOnsetSec": 56.74,
       "rawOffsetSec": 57.02,
-      "quantizedOnsetSec": 56.8859,
+      "quantizedOnsetSec": 56.7609,
       "quantizedOffsetSec": 57.0109,
-      "startBeat": 12.375,
-      "durationBeats": 0.25
+      "startBeat": 12.125,
+      "durationBeats": 0.5
     },
     {
       "origIdx": 13,
@@ -280,11 +280,11 @@
       "lyric": "",
       "breathAfter": 0,
       "rawOnsetSec": 60.36,
-      "rawOffsetSec": 60.64,
+      "rawOffsetSec": 60.88,
       "quantizedOnsetSec": 60.3367,
-      "quantizedOffsetSec": 60.6617,
+      "quantizedOffsetSec": 60.8567,
       "startBeat": 19.0,
-      "durationBeats": 0.625
+      "durationBeats": 1.0
     },
     {
       "origIdx": 20,
@@ -292,12 +292,12 @@
       "octave": 1,
       "lyric": "",
       "breathAfter": 0,
-      "rawOnsetSec": 60.64,
+      "rawOnsetSec": 60.88,
       "rawOffsetSec": 60.92,
-      "quantizedOnsetSec": 60.6617,
-      "quantizedOffsetSec": 60.9217,
-      "startBeat": 19.625,
-      "durationBeats": 0.5
+      "quantizedOnsetSec": 60.8567,
+      "quantizedOffsetSec": 60.9867,
+      "startBeat": 20.0,
+      "durationBeats": 0.25
     },
     {
       "origIdx": 21,
@@ -305,12 +305,12 @@
       "octave": 1,
       "lyric": "khinche,",
       "breathAfter": 0,
-      "rawOnsetSec": 60.92,
-      "rawOffsetSec": 61.06,
-      "quantizedOnsetSec": 60.9217,
+      "rawOnsetSec": 60.98,
+      "rawOffsetSec": 61.08,
+      "quantizedOnsetSec": 60.9867,
       "quantizedOffsetSec": 61.0517,
-      "startBeat": 20.125,
-      "durationBeats": 0.25
+      "startBeat": 20.25,
+      "durationBeats": 0.125
     },
     {
       "origIdx": 22,
@@ -318,7 +318,7 @@
       "octave": 1,
       "lyric": "",
       "breathAfter": 0,
-      "rawOnsetSec": 61.06,
+      "rawOnsetSec": 61.08,
       "rawOffsetSec": 61.2,
       "quantizedOnsetSec": 61.0517,
       "quantizedOffsetSec": 61.2467,
@@ -334,9 +334,9 @@
       "rawOnsetSec": 61.22,
       "rawOffsetSec": 62.4,
       "quantizedOnsetSec": 61.2467,
-      "quantizedOffsetSec": 62.435,
+      "quantizedOffsetSec": 62.3675,
       "startBeat": 20.75,
-      "durationBeats": 2.25
+      "durationBeats": 2.125
     },
     {
       "origIdx": 24,
@@ -475,11 +475,11 @@
       "lyric": "",
       "breathAfter": 1,
       "rawOnsetSec": 65.36,
-      "rawOffsetSec": 65.68,
+      "rawOffsetSec": 66.96,
       "quantizedOnsetSec": 65.3367,
-      "quantizedOffsetSec": 65.6617,
+      "quantizedOffsetSec": 66.9417,
       "startBeat": 28.5,
-      "durationBeats": 0.625
+      "durationBeats": 3.125
     }
   ],
   "totalAlignedBeats": 32

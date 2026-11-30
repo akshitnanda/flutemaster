@@ -43,7 +43,9 @@ def main():
             ],
             "metrics": {
                 "medianOnsetErrMs": row["medianOnsetErrMs"],
-                "rpa50c": row["rpa50c"],
+                "vibRpa50c": row["vibRpa50c"],
+                "rawRpa50c": row["rawRpa50c"],
+                "negCtrlRpa50c": row["negCtrlRpa50c"],
                 "samLockErrBeats": row["samLockErrBeats"],
                 "voicedNoteFrac": row["voicedNoteFrac"],
                 "noteMedianPitchAcc": row["noteMedianPitchAcc"],

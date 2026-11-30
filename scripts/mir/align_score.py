@@ -3,6 +3,7 @@ import math
 import os
 import numba
 import numpy as np
+from scipy.ndimage import median_filter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MANIFEST_PATH = os.path.join(ROOT, "data", "mir-validation", "manifest.json")
@@ -290,6 +291,41 @@ def make_time_to_beat_fn(beats_sec: np.ndarray, fallback_bpm: float):
     return t2b, b2t
 
 
+def snap_end_to_phrase(notes: list, s0: int, s1_raw: int) -> int:
+    s1 = min(len(notes), max(s0 + 12, s1_raw))
+    best_k = None
+    best_dist = 999
+    lo = max(s0 + 12, s1 - 6)
+    hi = min(len(notes), s1 + 6)
+    for k in range(lo, hi + 1):
+        if k == len(notes) or notes[k - 1][5] == 1:
+            d = abs(k - s1)
+            if d < best_dist:
+                best_dist = d
+                best_k = k
+    return best_k if best_k is not None else s1
+
+
+def vibrato_smooth_semi(f0_semi: np.ndarray, voiced_mask: np.ndarray, win_frames: int) -> np.ndarray:
+    """Apply median smoothing strictly inside contiguous voiced runs without bleeding across silence."""
+    out = f0_semi.copy()
+    i = 0
+    n = len(voiced_mask)
+    while i < n:
+        if voiced_mask[i]:
+            j = i
+            while j < n and voiced_mask[j]:
+                j += 1
+            if j - i >= 5:
+                w = min(win_frames, (j - i) if (j - i) % 2 == 1 else (j - i - 1))
+                if w >= 3:
+                    out[i:j] = median_filter(f0_semi[i:j], size=w, mode="nearest")
+            i = j
+        else:
+            i += 1
+    return out
+
+
 def extract_candidate_score_slices(score_data: dict, est_bpm: float, active_vocal_sec: float):
     notes = score_data["notes"]
     starts = [0]
@@ -311,9 +347,13 @@ def extract_candidate_score_slices(score_data: dict, est_bpm: float, active_voca
             while s1 < len(notes) and notes[s1][2] < b_lim:
                 s1 += 1
             if s1 >= 12:
-                slices.append((0, min(len(notes), s1)))
-        if len(notes) >= 16:
-            slices.append((0, min(len(notes), 75)))
+                slices.append((0, snap_end_to_phrase(notes, 0, s1)))
+
+        secs = score_data.get("sections", [])
+        if secs:
+            mukhda_end_idx = next((i for i, n in enumerate(notes) if n[2] >= secs[0][3] - 0.05), len(notes))
+            if 12 <= mukhda_end_idx <= 80:
+                slices.append((0, mukhda_end_idx))
 
         other_starts = [s for s in starts if s > 0]
         if len(other_starts) > 5:
@@ -333,7 +373,7 @@ def extract_candidate_score_slices(score_data: dict, est_bpm: float, active_voca
                 while s1 < len(notes) and notes[s1][2] < b_lim:
                     s1 += 1
                 if s1 - s0 >= 12:
-                    slices.append((s0, min(len(notes), s1)))
+                    slices.append((s0, snap_end_to_phrase(notes, s0, s1)))
         return sorted(set(slices))[:18]
 
     if len(starts) > 10:
@@ -408,10 +448,12 @@ def align_song(sid: str):
 
     # Build 25 Hz arrays for Stage 1 fast global search
     n25 = n50 // 2
+    v_even = voiced_50[: 2 * n25 : 2]
+    v_odd = voiced_50[1 : 2 * n25 : 2]
     c50_even = conf_50[: 2 * n25 : 2]
     c50_odd = conf_50[1 : 2 * n25 : 2]
-    f0_25 = np.where(c50_odd > c50_even, f0_50[1 : 2 * n25 : 2], f0_50[: 2 * n25 : 2])
-    voiced_25 = voiced_50[: 2 * n25 : 2] | voiced_50[1 : 2 * n25 : 2]
+    f0_25 = np.where((c50_odd > c50_even) & v_odd, f0_50[1 : 2 * n25 : 2], np.where(v_even, f0_50[: 2 * n25 : 2], f0_50[1 : 2 * n25 : 2]))
+    voiced_25 = v_even | v_odd
     odf_25 = np.maximum(odf_50[: 2 * n25 : 2], odf_50[1 : 2 * n25 : 2])
     t_lo_25 = t_lo_50 // 2
     t_hi_25 = min(n25, (t_hi_50 + 1) // 2)
@@ -425,24 +467,32 @@ def align_song(sid: str):
     coarse_cands = []
     med_score_semi = float(np.median([note_semi_rel(n) for n in notes_all[: min(40, len(notes_all))]]))
 
-    # Stage 1: 25 Hz global Semi-Markov scan
+    # Stage 1: 25 Hz global Semi-Markov scan with vibrato smoothing and duet-aware 3-octave search
     for tc in tonic_cands:
         sa_hz = float(tc["hz"])
         with np.errstate(divide="ignore", invalid="ignore"):
             f0_semi_25 = np.where(voiced_25, 12.0 * np.log2(np.maximum(1.0, f0_25) / sa_hz), np.nan)
-        med_audio_semi = float(np.nanmedian(f0_semi_25[voiced_25]))
-        closest_oct = round((med_audio_semi - med_score_semi) / 12.0) * 12.0
-        oct_candidates = [closest_oct, closest_oct - 12.0, closest_oct + 12.0]
+        f0_semi_25_vib = vibrato_smooth_semi(f0_semi_25, voiced_25, 5)
+        p25_semi, p50_semi, p75_semi = np.nanpercentile(f0_semi_25[voiced_25], [25, 50, 75])
+        c_oct = round((p50_semi - med_score_semi) / 12.0) * 12.0
+        oct_set = {
+            round((p25_semi - med_score_semi) / 12.0) * 12.0,
+            c_oct,
+            round((p75_semi - med_score_semi) / 12.0) * 12.0,
+            c_oct - 12.0,
+            c_oct + 12.0,
+        }
+        oct_candidates = sorted(oct_set)
 
         for s0, s1 in slices:
             sub_notes = notes_all[s0:s1]
-            for oct_sh in oct_candidates[:2]:
+            for oct_sh in oct_candidates:
                 res = align_slice_semi_markov(
-                    f0_semi_25, voiced_25, odf_25, vocal_onset_times, sub_notes, est_bpm, oct_sh, t_lo_25, t_hi_25, fps=25.0
+                    f0_semi_25_vib, voiced_25, odf_25, vocal_onset_times, sub_notes, est_bpm, oct_sh, t_lo_25, t_hi_25, fps=25.0
                 )
                 if not res:
                     continue
-                adj_score = res["score"] + (0.04 if s0 == 0 else 0.0) + (0.02 if tc == tonic_cands[0] else 0.0)
+                adj_score = res["score"] + (0.06 if s0 == 0 else 0.0) + (0.02 if tc == tonic_cands[0] else 0.0)
                 coarse_cands.append({
                     **res,
                     "adjScore": float(adj_score),
@@ -462,7 +512,7 @@ def align_song(sid: str):
         if len(top_coarse) >= 3:
             break
 
-    # Stage 2: 50 Hz local polish over top-3 coarse candidates
+    # Stage 2: 50 Hz local polish over top-3 coarse candidates with 180ms vibrato smoothing
     best = None
     best_win_lo = t_lo_50
     best_win_hi = t_hi_50
@@ -472,14 +522,15 @@ def align_song(sid: str):
         w_hi = min(t_hi_50, int(round((c["endSec"] + 3.0) * 50.0)))
         with np.errstate(divide="ignore", invalid="ignore"):
             f0_semi_50 = np.where(voiced_50, 12.0 * np.log2(np.maximum(1.0, f0_50) / sa_hz), np.nan)
+        f0_semi_50_vib = vibrato_smooth_semi(f0_semi_50, voiced_50, 9)
         fine_res = align_slice_semi_markov(
-            f0_semi_50, voiced_50, odf_50, vocal_onset_times, c["subNotes"], est_bpm, c["octShift"], w_lo, w_hi, fps=50.0
+            f0_semi_50_vib, voiced_50, odf_50, vocal_onset_times, c["subNotes"], est_bpm, c["octShift"], w_lo, w_hi, fps=50.0
         )
         cand_final = (
             {
                 **c,
                 **fine_res,
-                "adjScore": float(fine_res["score"] + (0.04 if c["noteRange"][0] == 0 else 0.0) + (0.02 if c["tonicCand"] == tonic_cands[0] else 0.0)),
+                "adjScore": float(fine_res["score"] + (0.06 if c["noteRange"][0] == 0 else 0.0) + (0.02 if c["tonicCand"] == tonic_cands[0] else 0.0)),
             }
             if fine_res
             else c
@@ -511,8 +562,9 @@ def align_song(sid: str):
                 sa_hz_ref = round(sa_hz_best * (2.0 ** (delta_semi / 12.0)), 2)
                 with np.errstate(divide="ignore", invalid="ignore"):
                     semi_ref = np.where(voiced_50, 12.0 * np.log2(np.maximum(1.0, f0_50) / sa_hz_ref), np.nan)
+                semi_ref_vib = vibrato_smooth_semi(semi_ref, voiced_50, 9)
                 ref_res = align_slice_semi_markov(
-                    semi_ref, voiced_50, odf_50, vocal_onset_times, best["subNotes"], est_bpm, best["octShift"], best_win_lo, best_win_hi, fps=50.0
+                    semi_ref_vib, voiced_50, odf_50, vocal_onset_times, best["subNotes"], est_bpm, best["octShift"], best_win_lo, best_win_hi, fps=50.0
                 )
                 if ref_res and ref_res["rpa50c"] >= best["rpa50c"]:
                     cents_total = 1200.0 * math.log2(sa_hz_ref / 261.625565)
@@ -565,8 +617,9 @@ def align_song(sid: str):
     aligned_notes = []
     for idx, ((t0, t1), orig_n) in enumerate(zip(intervals, sub_notes)):
         st_q = st_grid[idx]
-        raw_dur_b = max(0.125, t2b(t1) - t2b(t0))
-        dur_q = max(0.125, round(raw_dur_b * 8.0) / 8.0)
+        raw_end_b = t2b(t1) - anchor_beat
+        end_q = round(raw_end_b * 8.0) / 8.0
+        dur_q = max(0.125, round((end_q - st_q) * 8.0) / 8.0)
         if idx + 1 < len(st_grid):
             max_dur = max(0.125, st_grid[idx + 1] - st_q)
             if dur_q > max_dur:
