@@ -1,0 +1,40 @@
+{
+  "id": "zindagi-ka-safar",
+  "estBpm": 105.8,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.77,
+  "beatSource": "mix",
+  "numBeats": 227,
+  "numDownbeats": 53,
+  "concertSaHz": 312.93,
+  "concertSaCentsOffset": 10.0,
+  "tonicLabel": "D# +10c",
+  "tonicCandidates": [
+    {
+      "hz": 312.93,
+      "centsOff": 10.0,
+      "label": "D# +10c",
+      "corr": 0.088
+    },
+    {
+      "hz": 234.43,
+      "centsOff": 10.0,
+      "label": "A# +10c",
+      "corr": 0.078
+    },
+    {
+      "hz": 351.25,
+      "centsOff": 10.0,
+      "label": "F +10c",
+      "corr": 0.0718
+    },
+    {
+      "hz": 322.1,
+      "centsOff": -40.0,
+      "label": "E -40c",
+      "corr": 0.0414
+    }
+  ],
+  "declaredScaleId": "E_BASS",
+  "vocalOnsetsCount": 417
+}

@@ -1,0 +1,34 @@
+{
+  "id": "woh-beete-din-yaad-hai",
+  "estBpm": 111.48,
+  "estTala": "keherwa",
+  "tempoDriftStd": 3.58,
+  "beatSource": "mix",
+  "numBeats": 190,
+  "numDownbeats": 59,
+  "concertSaHz": 387.49,
+  "concertSaCentsOffset": -20.0,
+  "tonicLabel": "G -20c",
+  "tonicCandidates": [
+    {
+      "hz": 387.49,
+      "centsOff": -20.0,
+      "label": "G -20c",
+      "corr": 0.0911
+    },
+    {
+      "hz": 517.24,
+      "centsOff": -20.0,
+      "label": "C -20c",
+      "corr": 0.0776
+    },
+    {
+      "hz": 290.29,
+      "centsOff": -20.0,
+      "label": "D -20c",
+      "corr": 0.0741
+    }
+  ],
+  "declaredScaleId": "F_SHARP_MEDIUM",
+  "vocalOnsetsCount": 219
+}

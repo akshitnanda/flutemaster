@@ -1,0 +1,40 @@
+{
+  "id": "pardesiya-ye-sach-hai-piya",
+  "estBpm": 131.1,
+  "estTala": "keherwa",
+  "tempoDriftStd": 4.9,
+  "beatSource": "mix",
+  "numBeats": 271,
+  "numDownbeats": 110,
+  "concertSaHz": 372.14,
+  "concertSaCentsOffset": 10.0,
+  "tonicLabel": "F# +10c",
+  "tonicCandidates": [
+    {
+      "hz": 372.14,
+      "centsOff": 10.0,
+      "label": "F# +10c",
+      "corr": 0.0995
+    },
+    {
+      "hz": 417.71,
+      "centsOff": 10.0,
+      "label": "G# +10c",
+      "corr": 0.0915
+    },
+    {
+      "hz": 331.54,
+      "centsOff": 10.0,
+      "label": "E +10c",
+      "corr": 0.0685
+    },
+    {
+      "hz": 383.04,
+      "centsOff": -40.0,
+      "label": "G -40c",
+      "corr": 0.0416
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 314
+}

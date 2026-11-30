@@ -1,0 +1,40 @@
+{
+  "id": "santo-karam-ki-gati-nyari",
+  "estBpm": 112.24,
+  "estTala": "dadra",
+  "tempoDriftStd": 3.14,
+  "beatSource": "mix",
+  "numBeats": 147,
+  "numDownbeats": 62,
+  "concertSaHz": 520.24,
+  "concertSaCentsOffset": -10.0,
+  "tonicLabel": "C -10c",
+  "tonicCandidates": [
+    {
+      "hz": 520.24,
+      "centsOff": -10.0,
+      "label": "C -10c",
+      "corr": 0.1028
+    },
+    {
+      "hz": 779.48,
+      "centsOff": -10.0,
+      "label": "G -10c",
+      "corr": 0.0715
+    },
+    {
+      "hz": 694.43,
+      "centsOff": -10.0,
+      "label": "F -10c",
+      "corr": 0.0714
+    },
+    {
+      "hz": 551.17,
+      "centsOff": -10.0,
+      "label": "C# -10c",
+      "corr": 0.0278
+    }
+  ],
+  "declaredScaleId": "C_SHARP_MEDIUM",
+  "vocalOnsetsCount": 420
+}

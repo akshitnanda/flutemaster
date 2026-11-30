@@ -1,0 +1,40 @@
+{
+  "id": "oh-re-taal-mile",
+  "estBpm": 139.46,
+  "estTala": "keherwa",
+  "tempoDriftStd": 3.49,
+  "beatSource": "mix",
+  "numBeats": 269,
+  "numDownbeats": 73,
+  "concertSaHz": 312.93,
+  "concertSaCentsOffset": 10.0,
+  "tonicLabel": "D# +10c",
+  "tonicCandidates": [
+    {
+      "hz": 312.93,
+      "centsOff": 10.0,
+      "label": "D# +10c",
+      "corr": 0.1341
+    },
+    {
+      "hz": 295.37,
+      "centsOff": 10.0,
+      "label": "D +10c",
+      "corr": 0.0795
+    },
+    {
+      "hz": 329.63,
+      "centsOff": 0.0,
+      "label": "E +0c",
+      "corr": 0.0668
+    },
+    {
+      "hz": 415.3,
+      "centsOff": 0.0,
+      "label": "G# +0c",
+      "corr": 0.0255
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 489
+}

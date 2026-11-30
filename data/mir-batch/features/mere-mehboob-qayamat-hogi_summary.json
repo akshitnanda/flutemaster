@@ -1,0 +1,34 @@
+{
+  "id": "mere-mehboob-qayamat-hogi",
+  "estBpm": 98.22,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.66,
+  "beatSource": "mix",
+  "numBeats": 184,
+  "numDownbeats": 51,
+  "concertSaHz": 345.22,
+  "concertSaCentsOffset": -20.0,
+  "tonicLabel": "F -20c",
+  "tonicCandidates": [
+    {
+      "hz": 345.22,
+      "centsOff": -20.0,
+      "label": "F -20c",
+      "corr": 0.0812
+    },
+    {
+      "hz": 460.81,
+      "centsOff": -20.0,
+      "label": "A# -20c",
+      "corr": 0.0805
+    },
+    {
+      "hz": 615.11,
+      "centsOff": -20.0,
+      "label": "D# -20c",
+      "corr": 0.0681
+    }
+  ],
+  "declaredScaleId": "A_SHARP_MEDIUM",
+  "vocalOnsetsCount": 422
+}

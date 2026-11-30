@@ -1,0 +1,40 @@
+{
+  "id": "sanam-re-sanam-re",
+  "estBpm": 111.99,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.05,
+  "beatSource": "mix",
+  "numBeats": 224,
+  "numDownbeats": 56,
+  "concertSaHz": 394.27,
+  "concertSaCentsOffset": 10.0,
+  "tonicLabel": "G +10c",
+  "tonicCandidates": [
+    {
+      "hz": 394.27,
+      "centsOff": 10.0,
+      "label": "G +10c",
+      "corr": 0.1384
+    },
+    {
+      "hz": 349.23,
+      "centsOff": 0.0,
+      "label": "F +0c",
+      "corr": 0.106
+    },
+    {
+      "hz": 263.14,
+      "centsOff": 10.0,
+      "label": "C +10c",
+      "corr": 0.1043
+    },
+    {
+      "hz": 331.54,
+      "centsOff": 10.0,
+      "label": "E +10c",
+      "corr": 0.0596
+    }
+  ],
+  "declaredScaleId": "E_BASS",
+  "vocalOnsetsCount": 414
+}

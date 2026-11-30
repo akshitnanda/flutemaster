@@ -1,0 +1,34 @@
+{
+  "id": "mere-rang-mein-rangne-wali",
+  "estBpm": 117.61,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.31,
+  "beatSource": "drums",
+  "numBeats": 212,
+  "numDownbeats": 53,
+  "concertSaHz": 380.84,
+  "concertSaCentsOffset": 50.0,
+  "tonicLabel": "F# +50c",
+  "tonicCandidates": [
+    {
+      "hz": 380.84,
+      "centsOff": 50.0,
+      "label": "F# +50c",
+      "corr": 0.0936
+    },
+    {
+      "hz": 455.52,
+      "centsOff": -40.0,
+      "label": "A# -40c",
+      "corr": 0.0774
+    },
+    {
+      "hz": 341.25,
+      "centsOff": -40.0,
+      "label": "F -40c",
+      "corr": 0.0654
+    }
+  ],
+  "declaredScaleId": "F_SHARP_MEDIUM",
+  "vocalOnsetsCount": 346
+}

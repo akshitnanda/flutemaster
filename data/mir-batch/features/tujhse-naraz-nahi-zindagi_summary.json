@@ -1,0 +1,40 @@
+{
+  "id": "tujhse-naraz-nahi-zindagi",
+  "estBpm": 99.35,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.78,
+  "beatSource": "mix",
+  "numBeats": 149,
+  "numDownbeats": 37,
+  "concertSaHz": 415.3,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "G# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 415.3,
+      "centsOff": 0.0,
+      "label": "G# +0c",
+      "corr": 0.0885
+    },
+    {
+      "hz": 554.37,
+      "centsOff": 0.0,
+      "label": "C# +0c",
+      "corr": 0.0873
+    },
+    {
+      "hz": 466.16,
+      "centsOff": 0.0,
+      "label": "A# +0c",
+      "corr": 0.0666
+    },
+    {
+      "hz": 526.28,
+      "centsOff": 10.0,
+      "label": "C +10c",
+      "corr": 0.0438
+    }
+  ],
+  "declaredScaleId": "C_MEDIUM",
+  "vocalOnsetsCount": 425
+}

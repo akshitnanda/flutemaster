@@ -1,0 +1,40 @@
+{
+  "id": "tumhen-apna-banane-ki-kasam",
+  "estBpm": 104.53,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.26,
+  "beatSource": "mix",
+  "numBeats": 200,
+  "numDownbeats": 52,
+  "concertSaHz": 622.25,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "D# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 622.25,
+      "centsOff": 0.0,
+      "label": "D# +0c",
+      "corr": 0.0992
+    },
+    {
+      "hz": 523.25,
+      "centsOff": 0.0,
+      "label": "C +0c",
+      "corr": 0.0625
+    },
+    {
+      "hz": 698.46,
+      "centsOff": 0.0,
+      "label": "F +0c",
+      "corr": 0.0579
+    },
+    {
+      "hz": 554.37,
+      "centsOff": 0.0,
+      "label": "C# +0c",
+      "corr": 0.0513
+    }
+  ],
+  "declaredScaleId": "C_SHARP_MEDIUM",
+  "vocalOnsetsCount": 333
+}

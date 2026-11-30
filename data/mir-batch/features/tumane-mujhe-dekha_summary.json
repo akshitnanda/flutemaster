@@ -1,0 +1,40 @@
+{
+  "id": "tumane-mujhe-dekha",
+  "estBpm": 114.72,
+  "estTala": "dadra",
+  "tempoDriftStd": 3.02,
+  "beatSource": "mix",
+  "numBeats": 199,
+  "numDownbeats": 61,
+  "concertSaHz": 442.55,
+  "concertSaCentsOffset": 10.0,
+  "tonicLabel": "A +10c",
+  "tonicCandidates": [
+    {
+      "hz": 442.55,
+      "centsOff": 10.0,
+      "label": "A +10c",
+      "corr": 0.0896
+    },
+    {
+      "hz": 295.37,
+      "centsOff": 10.0,
+      "label": "D +10c",
+      "corr": 0.0834
+    },
+    {
+      "hz": 394.27,
+      "centsOff": 10.0,
+      "label": "G +10c",
+      "corr": 0.0786
+    },
+    {
+      "hz": 405.82,
+      "centsOff": -40.0,
+      "label": "G# -40c",
+      "corr": 0.0327
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 272
+}

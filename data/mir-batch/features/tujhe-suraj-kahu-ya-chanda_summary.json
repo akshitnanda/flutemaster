@@ -1,0 +1,40 @@
+{
+  "id": "tujhe-suraj-kahu-ya-chanda",
+  "estBpm": 109.31,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.35,
+  "beatSource": "mix",
+  "numBeats": 217,
+  "numDownbeats": 65,
+  "concertSaHz": 452.89,
+  "concertSaCentsOffset": -50.0,
+  "tonicLabel": "A# -50c",
+  "tonicCandidates": [
+    {
+      "hz": 452.89,
+      "centsOff": -50.0,
+      "label": "A# -50c",
+      "corr": 0.0836
+    },
+    {
+      "hz": 302.27,
+      "centsOff": 50.0,
+      "label": "D +50c",
+      "corr": 0.0805
+    },
+    {
+      "hz": 337.33,
+      "centsOff": 40.0,
+      "label": "E +40c",
+      "corr": 0.0759
+    },
+    {
+      "hz": 401.16,
+      "centsOff": 40.0,
+      "label": "G +40c",
+      "corr": 0.0596
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 477
+}

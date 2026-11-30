@@ -1,0 +1,40 @@
+{
+  "id": "rimjhim-ke-geet-sawan-gaye",
+  "estBpm": 76.41,
+  "estTala": "keherwa",
+  "tempoDriftStd": 0.98,
+  "beatSource": "mix",
+  "numBeats": 184,
+  "numDownbeats": 71,
+  "concertSaHz": 594.15,
+  "concertSaCentsOffset": 20.0,
+  "tonicLabel": "D +20c",
+  "tonicCandidates": [
+    {
+      "hz": 594.15,
+      "centsOff": 20.0,
+      "label": "D +20c",
+      "corr": 0.0993
+    },
+    {
+      "hz": 447.69,
+      "centsOff": 30.0,
+      "label": "A +30c",
+      "corr": 0.072
+    },
+    {
+      "hz": 666.92,
+      "centsOff": 20.0,
+      "label": "E +20c",
+      "corr": 0.0668
+    },
+    {
+      "hz": 541.7,
+      "centsOff": -40.0,
+      "label": "C# -40c",
+      "corr": 0.0235
+    }
+  ],
+  "declaredScaleId": "C_SHARP_MEDIUM",
+  "vocalOnsetsCount": 467
+}

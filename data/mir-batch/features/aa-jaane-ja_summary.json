@@ -1,0 +1,34 @@
+{
+  "id": "aa-jaane-ja",
+  "estBpm": 122.79,
+  "estTala": "keherwa",
+  "tempoDriftStd": 6.89,
+  "beatSource": "mix",
+  "numBeats": 217,
+  "numDownbeats": 62,
+  "concertSaHz": 392.0,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "G +0c",
+  "tonicCandidates": [
+    {
+      "hz": 392.0,
+      "centsOff": 0.0,
+      "label": "G +0c",
+      "corr": 0.1044
+    },
+    {
+      "hz": 291.97,
+      "centsOff": -10.0,
+      "label": "D -10c",
+      "corr": 0.1024
+    },
+    {
+      "hz": 523.25,
+      "centsOff": 0.0,
+      "label": "C +0c",
+      "corr": 0.0863
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 197
+}

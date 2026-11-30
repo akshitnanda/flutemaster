@@ -1,0 +1,40 @@
+{
+  "id": "vande-mataram-anand-math",
+  "estBpm": 192.75,
+  "estTala": "keherwa",
+  "tempoDriftStd": 7.43,
+  "beatSource": "mix",
+  "numBeats": 346,
+  "numDownbeats": 89,
+  "concertSaHz": 442.55,
+  "concertSaCentsOffset": 10.0,
+  "tonicLabel": "A +10c",
+  "tonicCandidates": [
+    {
+      "hz": 442.55,
+      "centsOff": 10.0,
+      "label": "A +10c",
+      "corr": 0.1242
+    },
+    {
+      "hz": 659.26,
+      "centsOff": 0.0,
+      "label": "E +0c",
+      "corr": 0.1142
+    },
+    {
+      "hz": 493.88,
+      "centsOff": 0.0,
+      "label": "B +0c",
+      "corr": 0.0709
+    },
+    {
+      "hz": 526.28,
+      "centsOff": 10.0,
+      "label": "C +10c",
+      "corr": 0.0438
+    }
+  ],
+  "declaredScaleId": "C_MEDIUM",
+  "vocalOnsetsCount": 169
+}

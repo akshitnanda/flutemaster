@@ -1,0 +1,40 @@
+{
+  "id": "aaja-aaja-mai-hu-pyaar-tera",
+  "estBpm": 113.46,
+  "estTala": "dadra",
+  "tempoDriftStd": 3.68,
+  "beatSource": "mix",
+  "numBeats": 263,
+  "numDownbeats": 64,
+  "concertSaHz": 491.04,
+  "concertSaCentsOffset": -10.0,
+  "tonicLabel": "B -10c",
+  "tonicCandidates": [
+    {
+      "hz": 491.04,
+      "centsOff": -10.0,
+      "label": "B -10c",
+      "corr": 0.1084
+    },
+    {
+      "hz": 520.24,
+      "centsOff": -10.0,
+      "label": "C -10c",
+      "corr": 0.0702
+    },
+    {
+      "hz": 468.86,
+      "centsOff": 10.0,
+      "label": "A# +10c",
+      "corr": 0.0659
+    },
+    {
+      "hz": 389.74,
+      "centsOff": -10.0,
+      "label": "G -10c",
+      "corr": 0.0219
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 411
+}

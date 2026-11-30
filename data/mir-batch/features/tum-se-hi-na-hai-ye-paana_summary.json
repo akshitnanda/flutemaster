@@ -1,0 +1,34 @@
+{
+  "id": "tum-se-hi-na-hai-ye-paana",
+  "estBpm": 130.01,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.46,
+  "beatSource": "mix",
+  "numBeats": 259,
+  "numDownbeats": 65,
+  "concertSaHz": 277.18,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "C# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 277.18,
+      "centsOff": 0.0,
+      "label": "C# +0c",
+      "corr": 0.1214
+    },
+    {
+      "hz": 369.99,
+      "centsOff": 0.0,
+      "label": "F# +0c",
+      "corr": 0.1206
+    },
+    {
+      "hz": 415.3,
+      "centsOff": 0.0,
+      "label": "G# +0c",
+      "corr": 0.1132
+    }
+  ],
+  "declaredScaleId": "F_SHARP_MEDIUM",
+  "vocalOnsetsCount": 406
+}

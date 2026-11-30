@@ -1,0 +1,40 @@
+{
+  "id": "tum-bin-jaun-kahan",
+  "estBpm": 107.62,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.57,
+  "beatSource": "mix",
+  "numBeats": 229,
+  "numDownbeats": 81,
+  "concertSaHz": 291.97,
+  "concertSaCentsOffset": -10.0,
+  "tonicLabel": "D -10c",
+  "tonicCandidates": [
+    {
+      "hz": 291.97,
+      "centsOff": -10.0,
+      "label": "D -10c",
+      "corr": 0.0816
+    },
+    {
+      "hz": 246.94,
+      "centsOff": 0.0,
+      "label": "B +0c",
+      "corr": 0.0746
+    },
+    {
+      "hz": 440.0,
+      "centsOff": 0.0,
+      "label": "A +0c",
+      "corr": 0.0715
+    },
+    {
+      "hz": 309.34,
+      "centsOff": -10.0,
+      "label": "D# -10c",
+      "corr": 0.0496
+    }
+  ],
+  "declaredScaleId": "D_SHARP_BASS",
+  "vocalOnsetsCount": 479
+}

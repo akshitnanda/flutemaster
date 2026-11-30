@@ -1,0 +1,40 @@
+{
+  "id": "neele-gagan-ke-tale",
+  "estBpm": 108.56,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.39,
+  "beatSource": "mix",
+  "numBeats": 216,
+  "numDownbeats": 54,
+  "concertSaHz": 369.99,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "F# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 369.99,
+      "centsOff": 0.0,
+      "label": "F# +0c",
+      "corr": 0.1071
+    },
+    {
+      "hz": 311.13,
+      "centsOff": 0.0,
+      "label": "D# +0c",
+      "corr": 0.0916
+    },
+    {
+      "hz": 554.37,
+      "centsOff": 0.0,
+      "label": "C# +0c",
+      "corr": 0.0748
+    },
+    {
+      "hz": 415.3,
+      "centsOff": 0.0,
+      "label": "G# +0c",
+      "corr": 0.0584
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 468
+}

@@ -1,0 +1,40 @@
+{
+  "id": "sanwaar-loon",
+  "estBpm": 112.05,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.97,
+  "beatSource": "mix",
+  "numBeats": 265,
+  "numDownbeats": 91,
+  "concertSaHz": 349.23,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "F +0c",
+  "tonicCandidates": [
+    {
+      "hz": 349.23,
+      "centsOff": 0.0,
+      "label": "F +0c",
+      "corr": 0.1062
+    },
+    {
+      "hz": 263.14,
+      "centsOff": 10.0,
+      "label": "C +10c",
+      "corr": 0.08
+    },
+    {
+      "hz": 466.16,
+      "centsOff": 0.0,
+      "label": "A# +0c",
+      "corr": 0.0789
+    },
+    {
+      "hz": 331.54,
+      "centsOff": 10.0,
+      "label": "E +10c",
+      "corr": 0.0607
+    }
+  ],
+  "declaredScaleId": "E_BASS",
+  "vocalOnsetsCount": 301
+}

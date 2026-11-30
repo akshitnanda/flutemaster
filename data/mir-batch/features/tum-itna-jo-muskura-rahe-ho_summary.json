@@ -1,0 +1,40 @@
+{
+  "id": "tum-itna-jo-muskura-rahe-ho",
+  "estBpm": 90.27,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.69,
+  "beatSource": "mix",
+  "numBeats": 180,
+  "numDownbeats": 45,
+  "concertSaHz": 440.0,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "A +0c",
+  "tonicCandidates": [
+    {
+      "hz": 440.0,
+      "centsOff": 0.0,
+      "label": "A +0c",
+      "corr": 0.0924
+    },
+    {
+      "hz": 698.46,
+      "centsOff": 0.0,
+      "label": "F +0c",
+      "corr": 0.0923
+    },
+    {
+      "hz": 587.33,
+      "centsOff": 0.0,
+      "label": "D +0c",
+      "corr": 0.0694
+    },
+    {
+      "hz": 523.25,
+      "centsOff": 0.0,
+      "label": "C +0c",
+      "corr": 0.0688
+    }
+  ],
+  "declaredScaleId": "C_MEDIUM",
+  "vocalOnsetsCount": 318
+}

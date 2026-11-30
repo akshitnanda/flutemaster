@@ -1,0 +1,40 @@
+{
+  "id": "sham-se-ankh-me-nami-si-hai",
+  "estBpm": 128.07,
+  "estTala": "dadra",
+  "tempoDriftStd": 2.82,
+  "beatSource": "drums",
+  "numBeats": 255,
+  "numDownbeats": 164,
+  "concertSaHz": 622.25,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "D# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 622.25,
+      "centsOff": 0.0,
+      "label": "D# +0c",
+      "corr": 0.0848
+    },
+    {
+      "hz": 412.91,
+      "centsOff": -10.0,
+      "label": "G# -10c",
+      "corr": 0.0782
+    },
+    {
+      "hz": 466.16,
+      "centsOff": 0.0,
+      "label": "A# +0c",
+      "corr": 0.0686
+    },
+    {
+      "hz": 493.88,
+      "centsOff": 0.0,
+      "label": "B +0c",
+      "corr": 0.0385
+    }
+  ],
+  "declaredScaleId": "B_MEDIUM",
+  "vocalOnsetsCount": 385
+}

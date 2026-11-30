@@ -1,0 +1,40 @@
+{
+  "id": "musafir-hu-yaro",
+  "estBpm": 99.31,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.61,
+  "beatSource": "mix",
+  "numBeats": 186,
+  "numDownbeats": 93,
+  "concertSaHz": 458.16,
+  "concertSaCentsOffset": -30.0,
+  "tonicLabel": "A# -30c",
+  "tonicCandidates": [
+    {
+      "hz": 458.16,
+      "centsOff": -30.0,
+      "label": "A# -30c",
+      "corr": 0.1009
+    },
+    {
+      "hz": 341.25,
+      "centsOff": -40.0,
+      "label": "F -40c",
+      "corr": 0.0774
+    },
+    {
+      "hz": 511.3,
+      "centsOff": -40.0,
+      "label": "C -40c",
+      "corr": 0.0765
+    },
+    {
+      "hz": 385.26,
+      "centsOff": -30.0,
+      "label": "G -30c",
+      "corr": 0.0698
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 320
+}

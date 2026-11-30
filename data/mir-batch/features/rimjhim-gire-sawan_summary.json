@@ -1,0 +1,40 @@
+{
+  "id": "rimjhim-gire-sawan",
+  "estBpm": 115.18,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.63,
+  "beatSource": "mix",
+  "numBeats": 204,
+  "numDownbeats": 53,
+  "concertSaHz": 335.39,
+  "concertSaCentsOffset": 30.0,
+  "tonicLabel": "E +30c",
+  "tonicCandidates": [
+    {
+      "hz": 335.39,
+      "centsOff": 30.0,
+      "label": "E +30c",
+      "corr": 0.0969
+    },
+    {
+      "hz": 502.52,
+      "centsOff": 30.0,
+      "label": "B +30c",
+      "corr": 0.0843
+    },
+    {
+      "hz": 447.69,
+      "centsOff": 30.0,
+      "label": "A +30c",
+      "corr": 0.0829
+    },
+    {
+      "hz": 383.04,
+      "centsOff": -40.0,
+      "label": "G -40c",
+      "corr": 0.0612
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 231
+}

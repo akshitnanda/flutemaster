@@ -1,0 +1,34 @@
+{
+  "id": "neele-neele-ambar-par",
+  "estBpm": 92.83,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.59,
+  "beatSource": "drums",
+  "numBeats": 185,
+  "numDownbeats": 49,
+  "concertSaHz": 291.97,
+  "concertSaCentsOffset": -10.0,
+  "tonicLabel": "D -10c",
+  "tonicCandidates": [
+    {
+      "hz": 291.97,
+      "centsOff": -10.0,
+      "label": "D -10c",
+      "corr": 0.0898
+    },
+    {
+      "hz": 389.74,
+      "centsOff": -10.0,
+      "label": "G -10c",
+      "corr": 0.0723
+    },
+    {
+      "hz": 218.73,
+      "centsOff": -10.0,
+      "label": "A -10c",
+      "corr": 0.0693
+    }
+  ],
+  "declaredScaleId": "D_BASS",
+  "vocalOnsetsCount": 459
+}

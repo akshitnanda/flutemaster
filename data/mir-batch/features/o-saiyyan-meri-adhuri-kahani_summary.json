@@ -1,0 +1,40 @@
+{
+  "id": "o-saiyyan-meri-adhuri-kahani",
+  "estBpm": 82.5,
+  "estTala": "dadra",
+  "tempoDriftStd": 1.08,
+  "beatSource": "mix",
+  "numBeats": 207,
+  "numDownbeats": 73,
+  "concertSaHz": 554.37,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "C# +0c",
+  "tonicCandidates": [
+    {
+      "hz": 554.37,
+      "centsOff": 0.0,
+      "label": "C# +0c",
+      "corr": 0.128
+    },
+    {
+      "hz": 493.88,
+      "centsOff": 0.0,
+      "label": "B +0c",
+      "corr": 0.1172
+    },
+    {
+      "hz": 415.3,
+      "centsOff": 0.0,
+      "label": "G# +0c",
+      "corr": 0.067
+    },
+    {
+      "hz": 523.25,
+      "centsOff": 0.0,
+      "label": "C +0c",
+      "corr": 0.0647
+    }
+  ],
+  "declaredScaleId": "C_MEDIUM",
+  "vocalOnsetsCount": 304
+}

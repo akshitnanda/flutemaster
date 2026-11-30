@@ -1,0 +1,40 @@
+{
+  "id": "tere-bina-jiya-jaye-na",
+  "estBpm": 150.14,
+  "estTala": "keherwa",
+  "tempoDriftStd": 4.43,
+  "beatSource": "mix",
+  "numBeats": 264,
+  "numDownbeats": 89,
+  "concertSaHz": 437.47,
+  "concertSaCentsOffset": -10.0,
+  "tonicLabel": "A -10c",
+  "tonicCandidates": [
+    {
+      "hz": 437.47,
+      "centsOff": -10.0,
+      "label": "A -10c",
+      "corr": 0.0978
+    },
+    {
+      "hz": 389.74,
+      "centsOff": -10.0,
+      "label": "G -10c",
+      "corr": 0.0846
+    },
+    {
+      "hz": 327.73,
+      "centsOff": -10.0,
+      "label": "E -10c",
+      "corr": 0.0741
+    },
+    {
+      "hz": 425.01,
+      "centsOff": 40.0,
+      "label": "G# +40c",
+      "corr": 0.0453
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 461
+}

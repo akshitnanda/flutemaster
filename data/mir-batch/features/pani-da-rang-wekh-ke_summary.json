@@ -1,0 +1,40 @@
+{
+  "id": "pani-da-rang-wekh-ke",
+  "estBpm": 98.0,
+  "estTala": "keherwa",
+  "tempoDriftStd": 1.57,
+  "beatSource": "drums",
+  "numBeats": 136,
+  "numDownbeats": 47,
+  "concertSaHz": 392.0,
+  "concertSaCentsOffset": 0.0,
+  "tonicLabel": "G +0c",
+  "tonicCandidates": [
+    {
+      "hz": 392.0,
+      "centsOff": 0.0,
+      "label": "G +0c",
+      "corr": 0.1344
+    },
+    {
+      "hz": 293.66,
+      "centsOff": 0.0,
+      "label": "D +0c",
+      "corr": 0.1081
+    },
+    {
+      "hz": 523.25,
+      "centsOff": 0.0,
+      "label": "C +0c",
+      "corr": 0.1019
+    },
+    {
+      "hz": 417.71,
+      "centsOff": 10.0,
+      "label": "G# +10c",
+      "corr": 0.0198
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 423
+}

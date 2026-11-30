@@ -1,0 +1,40 @@
+{
+  "id": "tum-mujhe-bhool-bhi-jao",
+  "estBpm": 84.18,
+  "estTala": "keherwa",
+  "tempoDriftStd": 2.27,
+  "beatSource": "mix",
+  "numBeats": 99,
+  "numDownbeats": 49,
+  "concertSaHz": 455.52,
+  "concertSaCentsOffset": -40.0,
+  "tonicLabel": "A# -40c",
+  "tonicCandidates": [
+    {
+      "hz": 455.52,
+      "centsOff": -40.0,
+      "label": "A# -40c",
+      "corr": 0.0685
+    },
+    {
+      "hz": 608.04,
+      "centsOff": -40.0,
+      "label": "D# -40c",
+      "corr": 0.067
+    },
+    {
+      "hz": 686.46,
+      "centsOff": -30.0,
+      "label": "F -30c",
+      "corr": 0.0603
+    },
+    {
+      "hz": 523.25,
+      "centsOff": 0.0,
+      "label": "C +0c",
+      "corr": 0.0592
+    }
+  ],
+  "declaredScaleId": "C_MEDIUM",
+  "vocalOnsetsCount": 529
+}

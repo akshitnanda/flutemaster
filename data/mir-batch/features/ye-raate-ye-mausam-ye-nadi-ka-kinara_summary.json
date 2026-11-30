@@ -1,0 +1,40 @@
+{
+  "id": "ye-raate-ye-mausam-ye-nadi-ka-kinara",
+  "estBpm": 151.24,
+  "estTala": "dadra",
+  "tempoDriftStd": 4.9,
+  "beatSource": "mix",
+  "numBeats": 299,
+  "numDownbeats": 100,
+  "concertSaHz": 337.33,
+  "concertSaCentsOffset": 40.0,
+  "tonicLabel": "E +40c",
+  "tonicCandidates": [
+    {
+      "hz": 337.33,
+      "centsOff": 40.0,
+      "label": "E +40c",
+      "corr": 0.0777
+    },
+    {
+      "hz": 508.36,
+      "centsOff": -50.0,
+      "label": "C -50c",
+      "corr": 0.0678
+    },
+    {
+      "hz": 452.89,
+      "centsOff": -50.0,
+      "label": "A# -50c",
+      "corr": 0.0671
+    },
+    {
+      "hz": 383.04,
+      "centsOff": -40.0,
+      "label": "G -40c",
+      "corr": 0.0547
+    }
+  ],
+  "declaredScaleId": "G_BASS",
+  "vocalOnsetsCount": 459
+}

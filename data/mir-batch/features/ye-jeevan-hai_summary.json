@@ -1,0 +1,34 @@
+{
+  "id": "ye-jeevan-hai",
+  "estBpm": 128.0,
+  "estTala": "keherwa",
+  "tempoDriftStd": 3.63,
+  "beatSource": "mix",
+  "numBeats": 256,
+  "numDownbeats": 64,
+  "concertSaHz": 403.48,
+  "concertSaCentsOffset": -50.0,
+  "tonicLabel": "G# -50c",
+  "tonicCandidates": [
+    {
+      "hz": 403.48,
+      "centsOff": -50.0,
+      "label": "G# -50c",
+      "corr": 0.1054
+    },
+    {
+      "hz": 452.89,
+      "centsOff": -50.0,
+      "label": "A# -50c",
+      "corr": 0.0786
+    },
+    {
+      "hz": 361.54,
+      "centsOff": -40.0,
+      "label": "F# -40c",
+      "corr": 0.0657
+    }
+  ],
+  "declaredScaleId": "G_SHARP_MEDIUM",
+  "vocalOnsetsCount": 431
+}
