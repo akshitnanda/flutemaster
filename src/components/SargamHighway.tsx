@@ -94,8 +94,11 @@ export const SargamHighway: React.FC<SargamHighwayProps> = ({
     return topPad + (1 - normalized) * (noteLaneHeight - topPad - bottomPad);
   };
 
-  // Current Tala beat counter (1..beatsPerBar)
-  const beatInBar = (Math.floor(Math.max(0, currentBeat)) % song.beatsPerBar) + 1;
+  // Current Tala beat counter (1..beatsPerBar), shifted by pickupBeats to lock visual Sam with audible tabla
+  const samOffset = Math.round(song.pickupBeats ?? 0) % song.beatsPerBar;
+  const intBeat = Math.floor(Math.max(0, currentBeat));
+  const beatInBar =
+    (((intBeat - samOffset) % song.beatsPerBar) + song.beatsPerBar) % song.beatsPerBar + 1;
   const activeSection = song.sections.find(
     (s) => currentBeat >= s.startBeat - 0.5 && currentBeat < s.endBeat
   );
@@ -135,6 +138,15 @@ export const SargamHighway: React.FC<SargamHighwayProps> = ({
               {activeSection.name}
             </span>
           )}
+          {song.mirVerified && (
+            <span
+              className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] bg-[#122621] border border-[#2a9d8f]/55 text-[10px] font-mono-tech text-[#5eead4] shrink-0"
+              title="Stem-MIR aligned to original studio audio"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#5eead4]" />
+              Audio-Aligned
+            </span>
+          )}
           <span className="hidden lg:inline-flex items-center gap-1.5 text-[10px] text-[#8a8278] font-mono-tech">
             <span>{song.talaLabel}</span>
             <span className="text-[#3a352f]">/</span>
@@ -142,6 +154,9 @@ export const SargamHighway: React.FC<SargamHighwayProps> = ({
               Matra {beatInBar}/{song.beatsPerBar}
               {beatInBar === 1 ? ' (Sam)' : ''}
             </span>
+            {song.pickupBeats !== undefined && song.pickupBeats > 0 && (
+              <span className="text-[#6f6860]">· Pickup {song.pickupBeats}b</span>
+            )}
           </span>
         </div>
 
@@ -299,7 +314,9 @@ export const SargamHighway: React.FC<SargamHighwayProps> = ({
         >
           {/* Beat & Tala Measure Grid Lines */}
           {beatMarks.map((b) => {
-            const isSam = b % song.beatsPerBar === 0;
+            const shiftedB = b - samOffset;
+            const isSam = ((shiftedB % song.beatsPerBar) + song.beatsPerBar) % song.beatsPerBar === 0;
+            const barNum = Math.floor(shiftedB / song.beatsPerBar) + 1;
             return (
               <div
                 key={`beat-${b}`}
@@ -308,12 +325,12 @@ export const SargamHighway: React.FC<SargamHighwayProps> = ({
                 }`}
                 style={{ left: `${b * pixelsPerBeat}px` }}
               >
-                {isSam && b > 0 && (
+                {isSam && shiftedB >= 0 && b > 0 && (
                   <span
                     className="absolute left-1.5 text-[9px] font-mono-tech text-[#d4a373]/40 whitespace-nowrap"
                     style={{ top: `${noteLaneHeight - 14}px` }}
                   >
-                    Bar {b / song.beatsPerBar + 1}
+                    Bar {barNum}
                   </span>
                 )}
               </div>

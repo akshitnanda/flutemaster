@@ -65,7 +65,7 @@ export const YouTubeReferenceCard: React.FC<YouTubeReferenceCardProps> = ({
                     : 'bg-[#12221e] border-[#3ca38f]/50 text-[#5eead4]'
                 }`}
               >
-                {baseBpm} BPM · {song.tala === 'dadra' ? '6/8' : '4/4'}
+                {baseBpm} BPM · {song.tala === 'dadra' ? '6/8' : song.tala === 'rupak' ? '7/8' : '4/4'}
               </span>
             </div>
             <p className="text-[10px] font-mono-tech text-[#8a8278] truncate">

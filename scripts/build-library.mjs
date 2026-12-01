@@ -1390,6 +1390,7 @@ function compileSongFromLines({
     tl: tala,
     bpm,
     ...(pickupBeats > 0 ? { pb: Number(pickupBeats.toFixed(3)) } : {}),
+    ...(mirAlignedOverride ? { mv: 1 } : {}),
     url,
     ...(ytId ? { yt: ytId } : {}),
     tb: totalBeats,

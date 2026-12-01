@@ -11,11 +11,12 @@ interface SongLibraryDrawerProps {
   onSelectSong: (song: Song) => void;
 }
 
-type EraFilter = 'All' | 'Featured' | SongEra;
+type EraFilter = 'All' | 'Featured' | 'Audio-Aligned' | SongEra;
 
 const ERA_TABS: Array<{ id: EraFilter; label: string }> = [
   { id: 'All', label: 'All' },
   { id: 'Featured', label: '★ Featured' },
+  { id: 'Audio-Aligned', label: 'Audio-Aligned' },
   { id: 'Retro Classics', label: 'Retro (40s–70s)' },
   { id: '90s Golden Era', label: '80s–90s Era' },
   { id: 'Modern Bollywood', label: '2000s–Modern' },
@@ -45,6 +46,7 @@ export const SongLibraryDrawer: React.FC<SongLibraryDrawerProps> = ({
     const counts: Record<EraFilter, number> = {
       All: songs.length,
       Featured: 0,
+      'Audio-Aligned': 0,
       'Retro Classics': 0,
       '90s Golden Era': 0,
       'Modern Bollywood': 0,
@@ -52,6 +54,7 @@ export const SongLibraryDrawer: React.FC<SongLibraryDrawerProps> = ({
     };
     for (const s of songs) {
       if (s.featured) counts.Featured++;
+      if (s.mirVerified) counts['Audio-Aligned']++;
       counts[s.era] = (counts[s.era] || 0) + 1;
     }
     return counts;
@@ -61,11 +64,18 @@ export const SongLibraryDrawer: React.FC<SongLibraryDrawerProps> = ({
     const q = query.trim().toLowerCase();
     return songs.filter((s) => {
       if (selectedEra === 'Featured' && !s.featured) return false;
-      if (selectedEra !== 'All' && selectedEra !== 'Featured' && s.era !== selectedEra) return false;
+      if (selectedEra === 'Audio-Aligned' && !s.mirVerified) return false;
+      if (
+        selectedEra !== 'All' &&
+        selectedEra !== 'Featured' &&
+        selectedEra !== 'Audio-Aligned' &&
+        s.era !== selectedEra
+      )
+        return false;
       if (selectedDifficulty !== 'All' && s.difficulty !== selectedDifficulty) return false;
       if (q) {
         const hay =
-          `${s.title} ${s.movie} ${s.year} ${s.composer} ${s.singers} ${s.scale.name} ${s.raga}`.toLowerCase();
+          `${s.title} ${s.movie} ${s.year} ${s.composer} ${s.singers} ${s.scale.name} ${s.raga} ${s.mirVerified ? 'audio-aligned mir verified' : ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -157,8 +167,12 @@ export const SongLibraryDrawer: React.FC<SongLibraryDrawerProps> = ({
                   }}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer flex items-center gap-1 ${
                     active
-                      ? 'bg-[#d4a373] text-[#121212] font-semibold'
-                      : 'bg-[#22201d] text-[#d0c8be] hover:bg-[#2a2723]'
+                      ? tab.id === 'Audio-Aligned'
+                        ? 'bg-[#2a9d8f] text-[#0d0c0b] font-semibold'
+                        : 'bg-[#d4a373] text-[#121212] font-semibold'
+                      : tab.id === 'Audio-Aligned'
+                        ? 'bg-[#14231f] border border-[#2a9d8f]/40 text-[#72efdd] hover:bg-[#192f29]'
+                        : 'bg-[#22201d] text-[#d0c8be] hover:bg-[#2a2723]'
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -270,6 +284,15 @@ export const SongLibraryDrawer: React.FC<SongLibraryDrawerProps> = ({
                         <span className="inline-flex items-center gap-0.5 px-1.5 py-[1px] rounded bg-[#d4a373]/20 border border-[#d4a373]/45 text-[9px] font-semibold text-[#e9c46a]">
                           <Star className="w-2.5 h-2.5 fill-current" />
                           Studio
+                        </span>
+                      )}
+                      {song.mirVerified && (
+                        <span
+                          className="inline-flex items-center gap-1 px-1.5 py-[1px] rounded bg-[#14231f] border border-[#2a9d8f]/55 text-[9px] font-semibold text-[#5eead4]"
+                          title={`Stem-MIR aligned to studio master (${song.bpm} BPM · ${song.talaLabel}${song.pickupBeats ? ` · Pickup ${song.pickupBeats}b` : ''})`}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#5eead4]" />
+                          Audio-Aligned
                         </span>
                       )}
                       {isActive && (

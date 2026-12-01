@@ -96,6 +96,7 @@ export interface Song {
   beatsPerBar: number;
   bpm: number;
   pickupBeats?: number;
+  mirVerified?: boolean;
   description: string;
   featured?: boolean;
   sourceUrl?: string;

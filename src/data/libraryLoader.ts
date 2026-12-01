@@ -27,6 +27,7 @@ interface CompactSong {
   tl: TalaType;
   bpm: number;
   pb?: number;
+  mv?: 1;
   url: string;
   yt?: string;
   tb: number;
@@ -97,6 +98,7 @@ export async function loadExpandedLibrary(): Promise<Song[]> {
         beatsPerBar,
         bpm: item.bpm,
         ...(item.pb !== undefined ? { pickupBeats: item.pb } : {}),
+        ...(item.mv === 1 ? { mirVerified: true } : {}),
         description: `${item.r !== 'Hindustani Sargam' ? `Raag ${item.r} · ` : ''}${item.m} (${item.y}) · ${item.sg}`,
         featured: false,
         sourceUrl: item.url,
