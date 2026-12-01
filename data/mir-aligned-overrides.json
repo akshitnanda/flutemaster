@@ -5699,5 +5699,570 @@
       "voicedNoteFrac": 100.0,
       "noteMedianPitchAcc": 78.3
     }
+  },
+  "tere-mere-milan-ki-ye-raina": {
+    "bpm": 92,
+    "tala": "keherwa",
+    "pickupBeats": 2.0,
+    "concertSaHz": 396.98,
+    "concertSaCentsOffset": 21.9,
+    "noteRange": [
+      100,
+      128
+    ],
+    "alignedSlice": [
+      {
+        "origIdx": 100,
+        "startBeat": 0.0,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 101,
+        "startBeat": 0.5,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 102,
+        "startBeat": 1.0,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 103,
+        "startBeat": 1.375,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 104,
+        "startBeat": 1.625,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 105,
+        "startBeat": 1.875,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 106,
+        "startBeat": 2.5,
+        "durationBeats": 1.125
+      },
+      {
+        "origIdx": 107,
+        "startBeat": 3.625,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 108,
+        "startBeat": 3.75,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 109,
+        "startBeat": 4.0,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 110,
+        "startBeat": 4.375,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 111,
+        "startBeat": 4.5,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 112,
+        "startBeat": 4.75,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 113,
+        "startBeat": 5.25,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 114,
+        "startBeat": 5.625,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 115,
+        "startBeat": 5.875,
+        "durationBeats": 2.25
+      },
+      {
+        "origIdx": 116,
+        "startBeat": 9.5,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 117,
+        "startBeat": 10.125,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 118,
+        "startBeat": 10.5,
+        "durationBeats": 0.75
+      },
+      {
+        "origIdx": 119,
+        "startBeat": 11.25,
+        "durationBeats": 1.0
+      },
+      {
+        "origIdx": 120,
+        "startBeat": 12.25,
+        "durationBeats": 1.25
+      },
+      {
+        "origIdx": 121,
+        "startBeat": 13.5,
+        "durationBeats": 0.875
+      },
+      {
+        "origIdx": 122,
+        "startBeat": 14.375,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 123,
+        "startBeat": 14.75,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 124,
+        "startBeat": 14.875,
+        "durationBeats": 0.75
+      },
+      {
+        "origIdx": 125,
+        "startBeat": 15.625,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 126,
+        "startBeat": 16.125,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 127,
+        "startBeat": 16.625,
+        "durationBeats": 2.0
+      }
+    ],
+    "metrics": {
+      "medianOnsetErrMs": 28.8,
+      "vibRpa50c": 90.9,
+      "rawRpa50c": 84.1,
+      "negCtrlRpa50c": 44.1,
+      "samLockErrBeats": 0.004,
+      "voicedNoteFrac": 100.0,
+      "noteMedianPitchAcc": 96.4
+    }
+  },
+  "teri-meri-meri-teri": {
+    "bpm": 130,
+    "tala": "keherwa",
+    "pickupBeats": 5.625,
+    "concertSaHz": 261.63,
+    "concertSaCentsOffset": 0.0,
+    "noteRange": [
+      0,
+      17
+    ],
+    "alignedSlice": [
+      {
+        "origIdx": 0,
+        "startBeat": 0.0,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 1,
+        "startBeat": 0.625,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 2,
+        "startBeat": 1.125,
+        "durationBeats": 1.5
+      },
+      {
+        "origIdx": 3,
+        "startBeat": 2.625,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 4,
+        "startBeat": 3.125,
+        "durationBeats": 1.5
+      },
+      {
+        "origIdx": 5,
+        "startBeat": 4.625,
+        "durationBeats": 1.0
+      },
+      {
+        "origIdx": 6,
+        "startBeat": 5.625,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 7,
+        "startBeat": 6.25,
+        "durationBeats": 1.0
+      },
+      {
+        "origIdx": 8,
+        "startBeat": 7.75,
+        "durationBeats": 1.375
+      },
+      {
+        "origIdx": 9,
+        "startBeat": 9.125,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 10,
+        "startBeat": 9.625,
+        "durationBeats": 0.875
+      },
+      {
+        "origIdx": 11,
+        "startBeat": 10.5,
+        "durationBeats": 1.125
+      },
+      {
+        "origIdx": 12,
+        "startBeat": 11.625,
+        "durationBeats": 0.875
+      },
+      {
+        "origIdx": 13,
+        "startBeat": 12.5,
+        "durationBeats": 1.0
+      },
+      {
+        "origIdx": 14,
+        "startBeat": 13.5,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 15,
+        "startBeat": 14.0,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 16,
+        "startBeat": 14.25,
+        "durationBeats": 0.375
+      }
+    ],
+    "metrics": {
+      "medianOnsetErrMs": 40.0,
+      "vibRpa50c": 88.0,
+      "rawRpa50c": 78.3,
+      "negCtrlRpa50c": 16.4,
+      "samLockErrBeats": 0.0,
+      "voicedNoteFrac": 100.0,
+      "noteMedianPitchAcc": 94.1
+    }
+  },
+  "theme-airtel-ad": {
+    "bpm": 128,
+    "tala": "keherwa",
+    "pickupBeats": 0.0,
+    "concertSaHz": 293.66,
+    "concertSaCentsOffset": 0.0,
+    "noteRange": [
+      6,
+      21
+    ],
+    "alignedSlice": [
+      {
+        "origIdx": 6,
+        "startBeat": 0.0,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 7,
+        "startBeat": 0.25,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 8,
+        "startBeat": 0.875,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 9,
+        "startBeat": 1.125,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 10,
+        "startBeat": 1.375,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 11,
+        "startBeat": 1.75,
+        "durationBeats": 2.5
+      },
+      {
+        "origIdx": 12,
+        "startBeat": 4.25,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 13,
+        "startBeat": 4.875,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 14,
+        "startBeat": 5.25,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 15,
+        "startBeat": 5.5,
+        "durationBeats": 1.5
+      },
+      {
+        "origIdx": 16,
+        "startBeat": 7.0,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 17,
+        "startBeat": 7.375,
+        "durationBeats": 0.875
+      },
+      {
+        "origIdx": 18,
+        "startBeat": 8.25,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 19,
+        "startBeat": 8.75,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 20,
+        "startBeat": 8.875,
+        "durationBeats": 0.125
+      }
+    ],
+    "metrics": {
+      "medianOnsetErrMs": 20.0,
+      "vibRpa50c": 85.8,
+      "rawRpa50c": 79.3,
+      "negCtrlRpa50c": 38.4,
+      "samLockErrBeats": 0.0,
+      "voicedNoteFrac": 80.0,
+      "noteMedianPitchAcc": 91.7
+    }
+  },
+  "tu-tu-hai-wahi-dil-ne-jise": {
+    "bpm": 75,
+    "tala": "dadra",
+    "pickupBeats": 3.0,
+    "concertSaHz": 311.74,
+    "concertSaCentsOffset": 3.4,
+    "noteRange": [
+      61,
+      76
+    ],
+    "alignedSlice": [
+      {
+        "origIdx": 61,
+        "startBeat": 0.0,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 62,
+        "startBeat": 0.375,
+        "durationBeats": 0.75
+      },
+      {
+        "origIdx": 63,
+        "startBeat": 1.125,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 64,
+        "startBeat": 1.625,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 65,
+        "startBeat": 2.0,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 66,
+        "startBeat": 2.375,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 67,
+        "startBeat": 2.75,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 68,
+        "startBeat": 3.125,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 69,
+        "startBeat": 4.625,
+        "durationBeats": 0.25
+      },
+      {
+        "origIdx": 70,
+        "startBeat": 4.875,
+        "durationBeats": 0.125
+      },
+      {
+        "origIdx": 71,
+        "startBeat": 5.0,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 72,
+        "startBeat": 5.5,
+        "durationBeats": 1.25
+      },
+      {
+        "origIdx": 73,
+        "startBeat": 6.75,
+        "durationBeats": 1.75
+      },
+      {
+        "origIdx": 74,
+        "startBeat": 8.5,
+        "durationBeats": 0.625
+      },
+      {
+        "origIdx": 75,
+        "startBeat": 9.125,
+        "durationBeats": 1.5
+      }
+    ],
+    "metrics": {
+      "medianOnsetErrMs": 25.6,
+      "vibRpa50c": 90.8,
+      "rawRpa50c": 87.2,
+      "negCtrlRpa50c": 56.0,
+      "samLockErrBeats": 0.062,
+      "voicedNoteFrac": 100.0,
+      "noteMedianPitchAcc": 93.3
+    }
+  },
+  "tum-dil-ki-dhadkan-me": {
+    "bpm": 117,
+    "tala": "keherwa",
+    "pickupBeats": 1.25,
+    "concertSaHz": 533.39,
+    "concertSaCentsOffset": 33.2,
+    "noteRange": [
+      0,
+      16
+    ],
+    "alignedSlice": [
+      {
+        "origIdx": 0,
+        "startBeat": 0.0,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 1,
+        "startBeat": 0.375,
+        "durationBeats": 1.125
+      },
+      {
+        "origIdx": 2,
+        "startBeat": 1.5,
+        "durationBeats": 1.875
+      },
+      {
+        "origIdx": 3,
+        "startBeat": 3.375,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 4,
+        "startBeat": 3.875,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 5,
+        "startBeat": 4.375,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 6,
+        "startBeat": 4.75,
+        "durationBeats": 0.5
+      },
+      {
+        "origIdx": 7,
+        "startBeat": 5.25,
+        "durationBeats": 1.5
+      },
+      {
+        "origIdx": 8,
+        "startBeat": 7.5,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 9,
+        "startBeat": 7.875,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 10,
+        "startBeat": 8.25,
+        "durationBeats": 1.0
+      },
+      {
+        "origIdx": 11,
+        "startBeat": 9.25,
+        "durationBeats": 1.625
+      },
+      {
+        "origIdx": 12,
+        "startBeat": 10.875,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 13,
+        "startBeat": 11.25,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 14,
+        "startBeat": 11.625,
+        "durationBeats": 0.375
+      },
+      {
+        "origIdx": 15,
+        "startBeat": 12.0,
+        "durationBeats": 0.125
+      }
+    ],
+    "metrics": {
+      "medianOnsetErrMs": 39.2,
+      "vibRpa50c": 88.1,
+      "rawRpa50c": 84.6,
+      "negCtrlRpa50c": 26.8,
+      "samLockErrBeats": 0.021,
+      "voicedNoteFrac": 100.0,
+      "noteMedianPitchAcc": 81.2
+    }
   }
 }

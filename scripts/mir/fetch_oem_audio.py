@@ -40,7 +40,7 @@ OFFICIAL_LABELS = (
     "emi",
 )
 BOT_BLOCK_RX = re.compile(
-    r"(sign in to confirm you.?re not a bot|captcha|confirm your age|http error 429)", re.I
+    r"(sign in to confirm you.?re not a bot|captcha|http error 429)", re.I
 )
 OEM_QUERY_OVERRIDES = {
     "tu-mile-dil-khile": {
@@ -85,8 +85,11 @@ def yt_base_cmd(yt_dlp_bin: str) -> list[str]:
 
 
 def check_bot_block(stderr_text: str):
-    if BOT_BLOCK_RX.search(stderr_text or ""):
-        raise RuntimeError(f"YOUTUBE_BOT_OR_AUTH_BLOCK: {stderr_text.strip()[:300]}")
+    m = BOT_BLOCK_RX.search(stderr_text or "")
+    if m:
+        lines = [ln.strip() for ln in (stderr_text or "").splitlines() if m.re.search(ln)]
+        detail = lines[0][:260] if lines else (stderr_text or "").strip()[-260:]
+        raise RuntimeError(f"YOUTUBE_BOT_OR_AUTH_BLOCK ({m.group(0)}): {detail}")
 
 
 def search_yt_candidates(yt_dlp_bin: str, query: str) -> list[dict]:
