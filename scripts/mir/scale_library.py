@@ -1,3 +1,4 @@
+from concurrent.futures import ProcessPoolExecutor
 import argparse
 import glob
 import json
@@ -9,6 +10,7 @@ import sys
 import time
 import numpy as np
 import soundfile as sf
+import torch
 
 MIR_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(MIR_DIR, "..", ".."))
@@ -19,7 +21,6 @@ import fetch_oem_audio
 import extract_features
 import align_score
 import render_and_evaluate
-from beat_this.inference import File2Beats
 
 LIB_PATH = os.path.join(ROOT, "public", "data", "library.json")
 VAL_MANIFEST_PATH = os.path.join(ROOT, "data", "mir-validation", "manifest.json")
@@ -35,6 +36,117 @@ RENDER_DIR = os.path.join(BATCH_ROOT, "renders")
 MANIFEST_PATH = os.path.join(BATCH_ROOT, "manifest.json")
 REPORT_JSON = os.path.join(BATCH_ROOT, "batch_report.json")
 REPORT_MD = os.path.join(BATCH_ROOT, "batch_report.md")
+
+_WORKER_BEAT_MODEL = None
+
+
+def _init_worker(threads_per_worker: int):
+    """Initialize per-process Beat This! model and configure batch paths/threads."""
+    global _WORKER_BEAT_MODEL
+    os.environ["OMP_NUM_THREADS"] = str(threads_per_worker)
+    os.environ["MKL_NUM_THREADS"] = str(threads_per_worker)
+    torch.set_num_threads(threads_per_worker)
+
+    align_score.SCORES_DIR = SCORES_DIR
+    align_score.FEAT_DIR = FEAT_DIR
+    align_score.ALIGN_DIR = ALIGN_DIR
+    render_and_evaluate.SCORES_DIR = SCORES_DIR
+    render_and_evaluate.STEMS_DIR = STEMS_DIR
+    render_and_evaluate.FEAT_DIR = FEAT_DIR
+    render_and_evaluate.ALIGN_DIR = ALIGN_DIR
+    render_and_evaluate.RENDER_DIR = RENDER_DIR
+
+    from beat_this.inference import File2Beats
+
+    _WORKER_BEAT_MODEL = File2Beats(checkpoint_path="final0", device="cpu", float16=False, dbn=False)
+
+
+def _process_one_song(task: tuple) -> tuple:
+    """Extract features (if missing), align, and evaluate one song inside a worker."""
+    sid, info = task
+    try:
+        out_npz = os.path.join(FEAT_DIR, f"{sid}.npz")
+        out_json = os.path.join(FEAT_DIR, f"{sid}_summary.json")
+        expected_dur = float(info.get("durationSec") or 0.0)
+        need_feat = True
+        if os.path.exists(out_npz) and os.path.exists(out_json):
+            try:
+                if abs(len(np.load(out_npz)["f0_hz"]) / 100.0 - expected_dur) <= 2.5:
+                    need_feat = False
+            except Exception:
+                pass
+
+        if need_feat:
+            mix_path = os.path.join(ROOT, info["wavPath"])
+            voc_path = os.path.join(STEMS_DIR, sid, "vocals.wav")
+            drm_path = os.path.join(STEMS_DIR, sid, "drums.wav")
+            score_data = json.load(open(os.path.join(SCORES_DIR, f"{sid}.json"), encoding="utf-8"))
+
+            f0_hz, f0_conf, vocal_rms, vocal_odf, vocal_onset_times = extract_features.compute_vocal_f0_and_onsets(voc_path)
+            voiced_f = (f0_conf >= 0.50) & (vocal_rms >= 0.045) & (f0_hz > 60.0)
+            active_vocal_sec = float(np.sum(voiced_f)) / 100.0
+            concert_sa_hz, cents_off, tonic_label, tonic_cands = extract_features.estimate_concert_tonics(
+                f0_hz, f0_conf, vocal_rms, score_data["notes"], score_data["scaleId"]
+            )
+            mix_beats, mix_db = _WORKER_BEAT_MODEL(mix_path)
+            drm_beats, drm_db = _WORKER_BEAT_MODEL(drm_path)
+            beats_sec, downbeats_sec, est_bpm, est_tala, drift_std, beat_src = extract_features.disambiguate_tala_and_bpm(
+                drm_path,
+                mix_path,
+                np.asarray(mix_beats, dtype=np.float64),
+                np.asarray(mix_db, dtype=np.float64),
+                np.asarray(drm_beats, dtype=np.float64),
+                np.asarray(drm_db, dtype=np.float64),
+                len(vocal_onset_times),
+                active_vocal_sec,
+                info["durationSec"],
+            )
+            np.savez_compressed(
+                out_npz,
+                f0_hz=f0_hz,
+                f0_conf=f0_conf,
+                vocal_rms=vocal_rms,
+                vocal_odf=vocal_odf,
+                vocal_onset_times=vocal_onset_times,
+                beats_sec=beats_sec,
+                downbeats_sec=downbeats_sec,
+            )
+            summary = {
+                "id": sid,
+                "estBpm": est_bpm,
+                "estTala": est_tala,
+                "tempoDriftStd": drift_std,
+                "beatSource": beat_src,
+                "numBeats": int(len(beats_sec)),
+                "numDownbeats": int(len(downbeats_sec)),
+                "concertSaHz": concert_sa_hz,
+                "concertSaCentsOffset": cents_off,
+                "tonicLabel": tonic_label,
+                "tonicCandidates": tonic_cands,
+                "declaredScaleId": score_data["scaleId"],
+                "vocalOnsetsCount": int(len(vocal_onset_times)),
+            }
+            with open(out_json, "w", encoding="utf-8") as f:
+                json.dump(summary, f, indent=2)
+
+        align_score.align_song(sid)
+        res = render_and_evaluate.evaluate_song(sid, info)
+        if res.get("verdict") in ("PASS", "PARTIAL"):
+            res["stereoLrWav"] = f"data/mir-batch/renders/{sid}/{sid}_stereo_lr.wav"
+            res["drumsOverlayWav"] = f"data/mir-batch/renders/{sid}/{sid}_drums_overlay.wav"
+        else:
+            shutil.rmtree(os.path.join(RENDER_DIR, sid), ignore_errors=True)
+            res.pop("stereoLrWav", None)
+            res.pop("drumsOverlayWav", None)
+        return sid, res
+    except Exception as e:
+        return sid, {
+            "id": sid,
+            "group": "batch",
+            "title": info.get("title", ""),
+            "verdict": "FAIL",
+            "reason": f"proc_error: {str(e)[:120]}",
+        }
 
 
 def download_clip_wav(yt_dlp_bin: str, video_url: str, wav_path: str, clip_sec: int) -> float:
@@ -225,17 +337,19 @@ def run_batch(args):
             }
             reused_cnt += 1
             print(f"[REUSE] {sid:40s} | {vr['verdict']:7s} | vibRPA={vr.get('vibRpa50c')}% | Onset={vr.get('medianOnsetErrMs')}ms", flush=True)
+        elif not args.force and sid in reports_by_id and reports_by_id[sid].get("reason") not in ("fetch_error", "download_error"):
+            reused_cnt += 1
+            prev_r = reports_by_id[sid]
+            print(f"[SKIP]  {sid:40s} | {prev_r.get('verdict', '?'):7s} | vibRPA={prev_r.get('vibRpa50c')}% | Onset={prev_r.get('medianOnsetErrMs')}ms", flush=True)
         else:
             pending_songs.append(s)
 
     save_checkpoints(manifest, reports_by_id, ordered_ids)
-    print(f"\nBatch target: {len(target_songs)} songs (offset={args.offset}, limit={args.limit}) -> {reused_cnt} reused, {len(pending_songs)} pending.", flush=True)
+    print(f"\nBatch target: {len(target_songs)} songs (offset={args.offset}, limit={args.limit}) -> {reused_cnt} reused/skipped, {len(pending_songs)} pending.", flush=True)
     if not pending_songs:
         return
 
     yt_dlp_bin = fetch_oem_audio.resolve_yt_dlp()
-    print("Loading Beat This! checkpoint once on CPU...", flush=True)
-    beat_model = File2Beats(checkpoint_path="final0", device="cpu", float16=False, dbn=False)
 
     tmp_demucs = os.path.join(STEMS_DIR, "_demucs_out")
     os.makedirs(tmp_demucs, exist_ok=True)
@@ -353,10 +467,16 @@ def run_batch(args):
 
         # (b) Demucs v4 separation for pending tracks in micro-batch (vocals + drums only)
         if demucs_queue:
-            print(f"[DEMUCS] Separating {len(demucs_queue)} track(s): {[x[0] for x in demucs_queue]}", flush=True)
+            print(f"[DEMUCS] Separating {len(demucs_queue)} track(s) (jobs={args.demucs_jobs}, threads={args.threads_per_worker}): {[x[0] for x in demucs_queue]}", flush=True)
+            demucs_env = {
+                **os.environ,
+                "OMP_NUM_THREADS": str(args.threads_per_worker),
+                "MKL_NUM_THREADS": str(args.threads_per_worker),
+            }
             subprocess.run(
-                [sys.executable, "-m", "demucs", "-n", "htdemucs", "--jobs", "4", "-o", tmp_demucs, *[w for _, w in demucs_queue]],
+                [sys.executable, "-m", "demucs", "-n", "htdemucs", "--jobs", str(args.demucs_jobs), "-o", tmp_demucs, *[w for _, w in demucs_queue]],
                 check=True,
+                env=demucs_env,
             )
             for sid, _ in demucs_queue:
                 src_dir = os.path.join(tmp_demucs, "htdemucs", sid)
@@ -368,93 +488,31 @@ def run_batch(args):
                         shutil.move(sfile, os.path.join(dst_dir, stem))
                 shutil.rmtree(src_dir, ignore_errors=True)
 
-        # (c) Feature extraction + (d) Alignment + Evaluation per track
-        for sid in ready_sids:
-            info = manifest[sid]
-            if info.get("status") != "ok":
-                continue
-
-            out_npz = os.path.join(FEAT_DIR, f"{sid}.npz")
-            out_json = os.path.join(FEAT_DIR, f"{sid}_summary.json")
-            expected_dur = float(info.get("durationSec") or 0.0)
-            need_feat = True
-            if os.path.exists(out_npz) and os.path.exists(out_json):
-                try:
-                    if abs(len(np.load(out_npz)["f0_hz"]) / 100.0 - expected_dur) <= 2.5:
-                        need_feat = False
-                except Exception:
-                    pass
-
-            if need_feat:
-                print(f"[FEAT] Extracting {sid}...", flush=True)
-                mix_path = os.path.join(ROOT, info["wavPath"])
-                voc_path = os.path.join(STEMS_DIR, sid, "vocals.wav")
-                drm_path = os.path.join(STEMS_DIR, sid, "drums.wav")
-                score_data = json.load(open(os.path.join(SCORES_DIR, f"{sid}.json"), encoding="utf-8"))
-
-                f0_hz, f0_conf, vocal_rms, vocal_odf, vocal_onset_times = extract_features.compute_vocal_f0_and_onsets(voc_path)
-                voiced_f = (f0_conf >= 0.50) & (vocal_rms >= 0.045) & (f0_hz > 60.0)
-                active_vocal_sec = float(np.sum(voiced_f)) / 100.0
-                concert_sa_hz, cents_off, tonic_label, tonic_cands = extract_features.estimate_concert_tonics(
-                    f0_hz, f0_conf, vocal_rms, score_data["notes"], score_data["scaleId"]
-                )
-                mix_beats, mix_db = beat_model(mix_path)
-                drm_beats, drm_db = beat_model(drm_path)
-                beats_sec, downbeats_sec, est_bpm, est_tala, drift_std, beat_src = extract_features.disambiguate_tala_and_bpm(
-                    drm_path,
-                    mix_path,
-                    np.asarray(mix_beats, dtype=np.float64),
-                    np.asarray(mix_db, dtype=np.float64),
-                    np.asarray(drm_beats, dtype=np.float64),
-                    np.asarray(drm_db, dtype=np.float64),
-                    len(vocal_onset_times),
-                    active_vocal_sec,
-                    info["durationSec"],
-                )
-                np.savez_compressed(
-                    out_npz,
-                    f0_hz=f0_hz,
-                    f0_conf=f0_conf,
-                    vocal_rms=vocal_rms,
-                    vocal_odf=vocal_odf,
-                    vocal_onset_times=vocal_onset_times,
-                    beats_sec=beats_sec,
-                    downbeats_sec=downbeats_sec,
-                )
-                summary = {
-                    "id": sid,
-                    "estBpm": est_bpm,
-                    "estTala": est_tala,
-                    "tempoDriftStd": drift_std,
-                    "beatSource": beat_src,
-                    "numBeats": int(len(beats_sec)),
-                    "numDownbeats": int(len(downbeats_sec)),
-                    "concertSaHz": concert_sa_hz,
-                    "concertSaCentsOffset": cents_off,
-                    "tonicLabel": tonic_label,
-                    "tonicCandidates": tonic_cands,
-                    "declaredScaleId": score_data["scaleId"],
-                    "vocalOnsetsCount": int(len(vocal_onset_times)),
-                }
-                with open(out_json, "w", encoding="utf-8") as f:
-                    json.dump(summary, f, indent=2)
-
-            align_score.align_song(sid)
-            res = render_and_evaluate.evaluate_song(sid, info)
-            if res.get("verdict") in ("PASS", "PARTIAL"):
-                res["stereoLrWav"] = f"data/mir-batch/renders/{sid}/{sid}_stereo_lr.wav"
-                res["drumsOverlayWav"] = f"data/mir-batch/renders/{sid}/{sid}_drums_overlay.wav"
+        # (c) Feature extraction + (d) Alignment + Evaluation per track (memory-safe after Demucs finishes)
+        work_items = [(sid, manifest[sid]) for sid in ready_sids if manifest.get(sid, {}).get("status") == "ok"]
+        if work_items:
+            if args.workers > 1 and len(work_items) > 1:
+                n_workers = min(args.workers, len(work_items))
+                print(f"[WORKERS] Processing {len(work_items)} track(s) across {n_workers} workers (threads={args.threads_per_worker})...", flush=True)
+                with ProcessPoolExecutor(
+                    max_workers=n_workers,
+                    initializer=_init_worker,
+                    initargs=(args.threads_per_worker,),
+                ) as pool:
+                    results = list(pool.map(_process_one_song, work_items))
             else:
-                shutil.rmtree(os.path.join(RENDER_DIR, sid), ignore_errors=True)
-                res.pop("stereoLrWav", None)
-                res.pop("drumsOverlayWav", None)
-            reports_by_id[sid] = res
-            print(
-                f"[{res['verdict']:7s}] {sid:38s} | BPM={res.get('recoveredBpm')} {res.get('recoveredTala')} "
-                f"pb={res.get('pickupBeats')} | OnsetErr={res.get('medianOnsetErrMs')}ms | "
-                f"vibRPA={res.get('vibRpa50c')}% raw={res.get('rawRpa50c')}% neg={res.get('negCtrlRpa50c')}% | SamErr={res.get('samLockErrBeats')}",
-                flush=True,
-            )
+                if _WORKER_BEAT_MODEL is None:
+                    _init_worker(args.threads_per_worker)
+                results = [_process_one_song(item) for item in work_items]
+
+            for sid, res in results:
+                reports_by_id[sid] = res
+                print(
+                    f"[{res.get('verdict', 'FAIL'):7s}] {sid:38s} | BPM={res.get('recoveredBpm')} {res.get('recoveredTala')} "
+                    f"pb={res.get('pickupBeats')} | OnsetErr={res.get('medianOnsetErrMs')}ms | "
+                    f"vibRPA={res.get('vibRpa50c')}% raw={res.get('rawRpa50c')}% neg={res.get('negCtrlRpa50c')}% | SamErr={res.get('samLockErrBeats')}",
+                    flush=True,
+                )
 
         # (e) Checkpoint after every micro-batch
         save_checkpoints(manifest, reports_by_id, ordered_ids)
@@ -469,6 +527,10 @@ def main():
     parser.add_argument("--limit", type=int, default=50)
     parser.add_argument("--batch-size", type=int, default=5)
     parser.add_argument("--clip-sec", type=int, default=120)
+    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--demucs-jobs", type=int, default=3)
+    parser.add_argument("--threads-per-worker", type=int, default=4)
+    parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
     run_batch(args)
 

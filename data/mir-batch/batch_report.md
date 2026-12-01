@@ -1,6 +1,6 @@
 # FluteMaster Scaling Batch Alignment Report
 
-Processed: **100** songs — **12 PASS**, **56 PARTIAL**, **32 FAIL**
+Processed: **150** songs — **17 PASS**, **81 PARTIAL**, **52 FAIL**
 
 | # | Song | Source | Verdict | Prev BPM / Tala | Recovered BPM / Tala | Pickup | Onset Err | Drift/Bar | VibRPA / RawRPA / NegCtrl | NoteMed / Voiced% | Sam Err | Slice |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -104,3 +104,53 @@ Processed: **100** songs — **12 PASS**, **56 PARTIAL**, **32 FAIL**
 | 98 | `aa-jaane-ja` | full_oem_120s | **PARTIAL** | 92 keherwa | 118 keherwa | 1.25b | 30.0 ms | 4.4 ms | 81.8% / 75.1% / 52.0% | 65.9% / 95.7% | 0.0b | notes [0, 46] |
 | 99 | `aa-laut-ke-aja-mere-meet` | full_oem_120s | **PARTIAL** | 93 keherwa | 96 keherwa | 5.875b | 26.7 ms | 2.9 ms | 80.9% / 76.4% / 23.2% | 92.9% / 100.0% | 0.042b | notes [0, 70] |
 | 100 | `aaja-aaja-mai-hu-pyaar-tera` | full_oem_120s | **PARTIAL** | 92 keherwa | 114 dadra | 5.5b | 45.0 ms | 10.3 ms | 76.9% / 71.8% / 36.7% | 62.5% / 91.4% | 0.0b | notes [0, 35] |
+| 101 | `aaja-sanam-madhur-chandni-mein-hum` | full_oem_120s | **FAIL** | 88 keherwa | 78 dadra | 2.375b | 30.0 ms | 7.9 ms | 66.2% / 58.6% / 36.3% | 58.7% / 100.0% | 0.028b | notes [0, 63] |
+| 102 | `aao-na-gale-lagalo-na` | full_oem_120s | **FAIL** | 99 keherwa | 99 dadra | 2.625b | 37.5 ms | 26.4 ms | 73.9% / 70.9% / 49.0% | 42.9% / 87.5% | 0.438b | notes [179, 195] |
+| 103 | `aaoge-jab-tum-o-saajna` | full_oem_120s | **FAIL** | 60 keherwa | 120 keherwa | 6.0b | 55.3 ms | 113.5 ms | 73.1% / 73.1% / 61.7% | 30.0% / 83.3% | - | notes [0, 24] |
+| 104 | `aap-ke-haseen-rukh-pe` | full_oem_120s | **PARTIAL** | 62 keherwa | 77 dadra | 5.625b | 60.0 ms | 1.3 ms | 85.8% / 82.0% / 47.7% | 100.0% / 100.0% | 0.042b | notes [0, 17] |
+| 105 | `aap-ke-kamre-mein-koi-rehta-hai` | full_oem_120s | **PARTIAL** | 92 keherwa | 124 keherwa | 5.625b | 40.0 ms | 2.3 ms | 80.4% / 75.0% / 38.8% | 81.2% / 87.6% | 0.0b | notes [0, 97] |
+| 106 | `aawara-hoon` | full_oem_120s | **FAIL** | 88 keherwa | 89 dadra | 0.625b | 25.9 ms | 6.1 ms | 75.0% / 66.8% / 13.6% | 90.5% / 100.0% | 0.006b | notes [37, 58] |
+| 107 | `ab-saup-diya-is-jeevan-ko` | full_oem_120s | **FAIL** | 87 keherwa | 94 keherwa | 0.0b | 39.2 ms | 13.2 ms | 61.4% / 56.3% / 27.2% | 68.2% / 92.7% | 0.042b | notes [0, 68] |
+| 108 | `ab-to-hai-tumse` | full_oem_120s | **PARTIAL** | 88 keherwa | 101 dadra | 4.375b | 74.6 ms | 30.2 ms | 91.1% / 83.0% / 62.4% | 80.0% / 83.3% | 0.021b | notes [39, 51] |
+| 109 | `abhi-mujh-mein-kahin` | full_oem_120s | **PARTIAL** | 74 keherwa | 65 dadra | 2.0b | 30.0 ms | 38.5 ms | 78.7% / 69.4% / 37.8% | 87.5% / 96.0% | 0.042b | notes [0, 25] |
+| 110 | `adha-hai-chandrama` | full_oem_120s | **FAIL** | 88 dadra | 77 dadra | 0.625b | 24.8 ms | 13.7 ms | 74.6% / 68.3% / 28.9% | 86.7% / 93.8% | 0.008b | notes [0, 48] |
+| 111 | `ae-zindagi-gale-laga-le` | full_oem_120s | **PARTIAL** | 106 keherwa | 81 keherwa | 2.875b | 25.9 ms | 34.5 ms | 90.7% / 81.7% / 47.1% | 100.0% / 100.0% | 0.167b | notes [0, 12] |
+| 112 | `ahatein-ho-rahi-teri-mtv-splitsvilla` | full_oem_120s | **PASS** | 87 keherwa | 70 keherwa | 5.125b | 37.5 ms | 48.6 ms | 87.2% / 85.8% / 35.2% | 93.8% / 84.2% | 0.021b | notes [0, 19] |
+| 113 | `aise-na-mujhe-tum-dekho` | full_oem_120s | **FAIL** | 88 keherwa | 85 keherwa | 3.0b | 34.6 ms | 26.4 ms | 62.7% / 61.3% / 36.4% | 50.0% / 85.7% | 0.021b | notes [39, 60] |
+| 114 | `aisi-lagi-lagan-meera-ho-gayi-magan` | full_oem_120s | **PARTIAL** | 101 keherwa | 130 dadra | 4.5b | 48.0 ms | 8.6 ms | 86.9% / 77.7% / 20.2% | 90.9% / 100.0% | 0.042b | notes [0, 22] |
+| 115 | `aj-jane-ki-zid-na-karo` | full_oem_120s | **PARTIAL** | 70 keherwa | 91 keherwa | 5.875b | 34.8 ms | 0.8 ms | 82.3% / 80.5% / 41.9% | 73.1% / 83.9% | 0.021b | notes [0, 31] |
+| 116 | `aja-re-mai-to-kab-se` | full_oem_120s | **FAIL** | 80 keherwa | 90 keherwa | 5.375b | 40.9 ms | 20.6 ms | 73.4% / 69.7% / 52.3% | 57.1% / 93.3% | 0.006b | notes [83, 113] |
+| 117 | `akele-hai-to-ya-gham-hai` | full_oem_120s | **FAIL** | 71 keherwa | 71 keherwa | 3.625b | 45.0 ms | 5.1 ms | 67.5% / 64.2% / 43.4% | 41.9% / 93.9% | 0.042b | notes [0, 33] |
+| 118 | `albela-sajan-aayo-ree` | full_oem_120s | **FAIL** | 88 keherwa | 93 keherwa | 6.875b | 27.6 ms | 54.3 ms | 65.3% / 62.0% / 28.4% | 65.0% / 100.0% | 0.062b | notes [0, 20] |
+| 119 | `alvida-alvida` | full_oem_120s | **FAIL** | 84 keherwa | 84 keherwa | 1.75b | 40.0 ms | 7.3 ms | 68.8% / 67.6% / 19.9% | 75.5% / 90.7% | 0.042b | notes [0, 54] |
+| 120 | `ande-ka-funda` | full_oem_120s | **FAIL** | - - | - - | - | - | - | - | - | - | align_failed |
+| 121 | `ankhon-me-teri-ajab-si` | full_oem_120s | **PARTIAL** | 88 keherwa | 119 keherwa | 7.625b | 28.8 ms | 121.7 ms | 86.1% / 88.3% / 33.6% | 83.3% / 100.0% | 0.208b | notes [125, 137] |
+| 122 | `apki-ankhon-me-kuchh` | full_oem_120s | **PARTIAL** | 92 keherwa | 101 keherwa | 1.25b | 37.5 ms | 2.8 ms | 82.2% / 74.1% / 53.8% | 80.0% / 88.2% | 0.062b | notes [81, 132] |
+| 123 | `apne-pyar-ke-sapne` | full_oem_120s | **PARTIAL** | 90 keherwa | 92 keherwa | 1.75b | 50.0 ms | 46.0 ms | 75.3% / 66.4% / 46.7% | 58.3% / 100.0% | 0.062b | notes [70, 82] |
+| 124 | `aur-is-dil-me-kya-rakha-hai` | full_oem_120s | **FAIL** | 80 keherwa | 92 keherwa | 0.25b | 26.6 ms | 13.2 ms | 73.8% / 70.1% / 46.7% | 91.2% / 100.0% | 0.042b | notes [134, 168] |
+| 125 | `awarapan-banjarapan` | full_oem_120s | **PARTIAL** | 97 keherwa | 97 dadra | 5.75b | 60.4 ms | 16.0 ms | 81.0% / 79.3% / 44.0% | 70.0% / 83.3% | 0.396b | notes [30, 54] |
+| 126 | `awaz-de-kaha-hai` | full_oem_120s | **PARTIAL** | 80 keherwa | 75 dadra | 1.625b | 41.7 ms | 11.8 ms | 81.6% / 80.2% / 19.9% | 85.4% / 95.3% | 0.021b | notes [0, 43] |
+| 127 | `awaz-deke-hame-tum-bulao` | full_oem_120s | **PASS** | 80 keherwa | 79 dadra | 3.375b | 44.2 ms | 25.5 ms | 87.2% / 81.7% / 48.5% | 88.2% / 100.0% | 0.042b | notes [0, 17] |
+| 128 | `aye-hairat-e-ashiqui` | - | **FAIL** | 92 keherwa | - - | - | - | - | - | - | - | no_oem_match |
+| 129 | `aye-malik-tere-bande-hum` | full_oem_120s | **FAIL** | 90 keherwa | 85 keherwa | 2.5b | 39.4 ms | 5.0 ms | 71.8% / 65.6% / 27.6% | 68.3% / 80.4% | 0.062b | notes [46, 97] |
+| 130 | `baar-baar-din-ye-aye-happy-birthday` | full_oem_120s | **FAIL** | 69 keherwa | 135 keherwa | 3.25b | 30.0 ms | 1.5 ms | 72.4% / 68.0% / 28.7% | 77.8% / 95.7% | 0.0b | notes [0, 47] |
+| 131 | `bachpan-ki-mohabbat-ko` | full_oem_120s | **PARTIAL** | 81 keherwa | 105 keherwa | 7.5b | 30.0 ms | 6.3 ms | 84.0% / 76.6% / 39.4% | 91.1% / 95.7% | 0.021b | notes [0, 47] |
+| 132 | `bade-acchee-lagte-hai` | full_oem_120s | **PASS** | 88 keherwa | 70 dadra | 5.125b | 27.5 ms | 33.3 ms | 86.9% / 83.9% / 49.0% | 92.3% / 92.9% | 0.042b | notes [0, 14] |
+| 133 | `badi-nazuk-hai-ye-manzil` | full_oem_120s | **PARTIAL** | 99 keherwa | 99 keherwa | 4.0b | 35.0 ms | 5.0 ms | 79.0% / 77.5% / 54.0% | 78.8% / 100.0% | 0.042b | notes [123, 156] |
+| 134 | `baharon-mera-jiwan-bhi-sawaron` | full_oem_120s | **PARTIAL** | 92 keherwa | 72 dadra | 5.625b | 32.5 ms | 5.0 ms | 81.5% / 77.5% / 43.3% | 88.1% / 98.5% | 0.039b | notes [0, 68] |
+| 135 | `bahon-me-chale-aao` | full_oem_120s | **PARTIAL** | 88 keherwa | 87 keherwa | 6.875b | 51.2 ms | 0.7 ms | 78.2% / 73.3% / 51.8% | 67.6% / 97.4% | 0.042b | notes [0, 38] |
+| 136 | `bahut-door-mujhe-chale-jana-hai` | full_oem_120s | **PARTIAL** | 88 keherwa | 88 dadra | 1.875b | 35.0 ms | 7.2 ms | 79.6% / 72.6% / 42.7% | 87.5% / 100.0% | 0.0b | notes [0, 40] |
+| 137 | `bavra-mann-dekhne-chala-ek-sapna` | full_oem_120s | **PARTIAL** | 88 keherwa | 125 dadra | 5.375b | 35.0 ms | 3.9 ms | 82.3% / 75.3% / 29.0% | 78.0% / 100.0% | 0.0b | notes [123, 164] |
+| 138 | `bechara-dil-kya-kare` | full_oem_120s | **PARTIAL** | 109 keherwa | 107 keherwa | 4.25b | 36.2 ms | 17.2 ms | 89.8% / 77.7% / 41.4% | 92.3% / 92.9% | 0.125b | notes [83, 111] |
+| 139 | `bheegi-bheegi-si-hai-raatein-hamari-adhuri-kahani` | full_oem_120s | **PASS** | 81 keherwa | 76 dadra | 2.375b | 33.4 ms | 75.3 ms | 87.9% / 80.5% / 32.2% | 93.8% / 100.0% | 0.021b | notes [44, 60] |
+| 140 | `bhor-bhaye-panghat-pe` | full_oem_120s | **PARTIAL** | 92 keherwa | 98 keherwa | 7.625b | 72.5 ms | 123.3 ms | 90.8% / 86.6% / 72.6% | 62.5% / 66.7% | - | notes [135, 147] |
+| 141 | `bikharne-ka-mujhko-shauq-hai-bada` | full_oem_120s | **PASS** | 92 keherwa | 70 dadra | 4.375b | 30.0 ms | 14.7 ms | 86.7% / 83.8% / 51.4% | 88.9% / 90.0% | 0.0b | notes [83, 113] |
+| 142 | `bloom-sounds-of-isha` | - | **FAIL** | 90 keherwa | - - | - | - | - | - | - | - | no_oem_match |
+| 143 | `bolna-mahi-bolna` | full_oem_120s | **PARTIAL** | 92 keherwa | 133 dadra | 4.0b | 39.6 ms | 8.5 ms | 84.4% / 81.3% / 53.2% | 86.1% / 100.0% | 0.042b | notes [88, 131] |
+| 144 | `theme-tune-of-movie-bombay` | full_oem_120s | **FAIL** | 82 keherwa | 80 keherwa | 4.125b | 95.0 ms | 47.6 ms | 60.0% / 59.6% / 39.5% | 40.0% / 87.0% | 0.042b | notes [102, 125] |
+| 145 | `breathless` | full_oem_120s | **FAIL** | 64 keherwa | 103 keherwa | 0.875b | 40.0 ms | 8.1 ms | 40.0% / 38.9% / 23.8% | 29.7% / 100.0% | 0.042b | notes [32, 69] |
+| 146 | `chaha-hai-tujhko` | full_oem_120s | **FAIL** | - - | - - | - | - | - | - | - | - | align_failed |
+| 147 | `chaha-tujhe-hai-band-of-boys` | full_oem_120s | **PARTIAL** | 71 keherwa | 95 keherwa | 2.0b | 46.7 ms | 27.0 ms | 76.4% / 69.8% / 20.0% | 80.0% / 100.0% | 0.042b | notes [0, 15] |
+| 148 | `chain-se-humko-kabhi` | full_oem_120s | **PARTIAL** | 72 keherwa | 73 keherwa | 5.75b | 30.0 ms | 65.0 ms | 81.7% / 79.1% / 35.8% | 75.0% / 100.0% | 0.042b | notes [0, 16] |
+| 149 | `chak-dhoom-dhoom` | full_oem_120s | **PARTIAL** | 94 keherwa | 110 keherwa | 2.5b | 27.5 ms | 35.4 ms | 79.4% / 77.8% / 35.7% | 83.3% / 100.0% | 0.0b | notes [0, 18] |
+| 150 | `chal-tere-ishq-mein-gadar2` | full_oem_120s | **PARTIAL** | 92 keherwa | 108 keherwa | 1.75b | 20.0 ms | 0.5 ms | 84.8% / 81.2% / 37.1% | 87.2% / 100.0% | 0.0b | notes [0, 47] |
